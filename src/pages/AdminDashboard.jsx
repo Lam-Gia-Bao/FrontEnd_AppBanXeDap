@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { productsData } from "../data/bikesData";
 import { adminOrdersData } from "../data/adminOrders";
+import { adminProductsData } from "../data/adminProducts";
 
 const weeklyRevenue = [
     { day: "T2", value: 38, revenue: "5,7 triệu" },
@@ -10,12 +11,6 @@ const weeklyRevenue = [
     { day: "T6", value: 56, revenue: "8,4 triệu" },
     { day: "T7", value: 83, revenue: "12,5 triệu" },
     { day: "CN", value: 72, revenue: "10,8 triệu" },
-];
-
-const topProductSales = [
-    { id: 2, sold: 32 },
-    { id: 1, sold: 27 },
-    { id: 4, sold: 19 },
 ];
 
 const metrics = [
@@ -130,10 +125,10 @@ function AdminDashboard() {
                             </div>
                         </div>
                         <div className="admin-dash-product-list">
-                            {topProductSales.map((item) => {
-                                const product = productsData.find((entry) => entry.id === item.id);
+                            {adminProductsData.map((item) => {
+                                const product = productsData.find((entry) => entry.id === item.productId);
                                 return (
-                                    <article className="admin-dash-product" key={item.id}>
+                                    <article className="admin-dash-product" key={item.productId}>
                                         <img src={product.image} alt="" />
                                         <span><strong>{product.name}</strong><small>{product.category}</small></span>
                                         <b>{item.sold}<small>đã bán</small></b>
@@ -141,7 +136,7 @@ function AdminDashboard() {
                                 );
                             })}
                         </div>
-                        <Link to="/shop" className="admin-dash-products-link">Xem cửa hàng <span aria-hidden="true">→</span></Link>
+                        <Link to="/admin/products" className="admin-dash-products-link">Xem bảng xếp hạng <span aria-hidden="true">→</span></Link>
                     </section>
                 </div>
             </main>
@@ -167,7 +162,7 @@ export function AdminSidebar({ activeSection }) {
                     <AdminIcon name="orders" />
                     Đơn hàng gần đây
                 </Link>
-                <Link to="/admin#products">
+                <Link className={activeSection === "products" ? "active" : ""} to="/admin/products">
                     <AdminIcon name="products" />
                     Sản phẩm nổi bật
                 </Link>
