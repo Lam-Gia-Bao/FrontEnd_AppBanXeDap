@@ -24,8 +24,11 @@
     .logo { align-items: center; display: flex; gap: 9px; font: 800 24px/1 "Roboto", sans-serif; letter-spacing: -1.5px; }
     .logo-mark { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 50%; color: var(--green-dark); background: var(--lime); font-size: 20px; }
     nav { display: flex; gap: 32px; font-size: 14px; font-weight: 600; }
+    .nav > nav { align-items: center; }
     nav a { transition: color .2s; }
     nav a:hover, nav a.active { color: #6b881b; }
+    nav a.admin-nav-link { padding: 7px 12px; border-radius: 5px; color: var(--green-dark); background: var(--lime); }
+    nav a.admin-nav-link:hover { color: var(--green-dark); background: #e3f475; }
     .actions { display: flex; align-items: center; gap: 4px; }
     .search, .bag, .avatar-link { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; color: var(--ink); background: transparent; cursor: pointer; transition: color .2s, background .2s; }
     .search svg, .bag svg, .avatar-link svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
@@ -181,6 +184,7 @@
       .nav { height: 68px; }
       nav { display: none; position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; gap: 0; padding: 15px 20px; background: var(--cream); border-bottom: 1px solid var(--line); }
       nav.open { display: flex; }
+      .nav > nav { align-items: stretch; }
       nav a { padding: 10px 0; }
       .menu-button { display: block; }
       .hero, .hero-inner { min-height: auto; }

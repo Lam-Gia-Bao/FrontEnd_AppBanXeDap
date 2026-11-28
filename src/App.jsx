@@ -20,6 +20,8 @@ import Cart from "./pages/Cart.jsx";
 import CartToast from "./components/CartToast.jsx";
 import Account from "./pages/Account.jsx";
 import AdminDashboard from "./pages/AdminDashboard.jsx";
+import AdminOrderDetail from "./pages/AdminOrderDetail.jsx";
+import AdminOrders from "./pages/AdminOrders.jsx";
 
 function AppLayout() {
   const { pathname } = useLocation();
@@ -47,6 +49,8 @@ function AppLayout() {
         <Route path="/faq" element={<FAQ />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/cart" element={<Cart />} />
+        <Route path="/admin/orders" element={<AdminOrders />} />
+        <Route path="/admin/orders/:orderId" element={<AdminOrderDetail />} />
         <Route path="/admin" element={<AdminDashboard />} />
       </Routes>
       {!isAdminPage && (

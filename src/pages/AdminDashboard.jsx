@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { productsData } from "../data/bikesData";
+import { adminOrdersData } from "../data/adminOrders";
 
 const weeklyRevenue = [
     { day: "T2", value: 38, revenue: "5,7 triệu" },
@@ -9,13 +10,6 @@ const weeklyRevenue = [
     { day: "T6", value: 56, revenue: "8,4 triệu" },
     { day: "T7", value: 83, revenue: "12,5 triệu" },
     { day: "CN", value: 72, revenue: "10,8 triệu" },
-];
-
-const recentOrders = [
-    { code: "BT91402", customer: "Nguyễn Minh Anh", date: "28/11/2026", amount: "13.500.000đ", status: "Đang xử lý", tone: "processing" },
-    { code: "BT91401", customer: "Trần Quốc Huy", date: "28/11/2026", amount: "7.890.000đ", status: "Đã giao", tone: "complete" },
-    { code: "BT91400", customer: "Lê Thu Hà", date: "27/11/2026", amount: "28.500.000đ", status: "Chờ xác nhận", tone: "pending" },
-    { code: "BT91399", customer: "Phạm Gia Bảo", date: "27/11/2026", amount: "6.490.000đ", status: "Đang xử lý", tone: "processing" },
 ];
 
 const topProductSales = [
@@ -41,40 +35,7 @@ function AdminDashboard() {
 
     return (
         <div className="admin-dash">
-            <aside className="admin-dash-sidebar">
-                <Link to="/" className="admin-dash-brand">
-                    <span className="admin-dash-brand-mark" aria-hidden="true">⚙</span>
-                    <span>BikeTrend<small>ADMIN</small></span>
-                </Link>
-
-                <div className="admin-dash-nav-label">MENU</div>
-                <nav className="admin-dash-nav" aria-label="Điều hướng admin">
-                    <a className="active" href="#overview">
-                        <AdminIcon name="overview" />
-                        Tổng quan
-                    </a>
-                    <a href="#orders">
-                        <AdminIcon name="orders" />
-                        Đơn hàng gần đây
-                    </a>
-                    <a href="#products">
-                        <AdminIcon name="products" />
-                        Sản phẩm nổi bật
-                    </a>
-                </nav>
-
-                <div className="admin-dash-sidebar-bottom">
-                    <div className="admin-dash-user">
-                        <span className="admin-dash-user-avatar">A</span>
-                        <span><strong>Quản trị viên</strong><small>Quản lý cửa hàng</small></span>
-                    </div>
-                    <Link to="/" className="admin-dash-store-link">
-                        <AdminIcon name="store" />
-                        Về cửa hàng
-                        <span aria-hidden="true">↗</span>
-                    </Link>
-                </div>
-            </aside>
+            <AdminSidebar activeSection="overview" />
 
             <main className="admin-dash-main" id="overview">
                 <header className="admin-dash-topbar">
@@ -137,7 +98,7 @@ function AdminDashboard() {
                                 <h2>Đơn hàng gần đây</h2>
                                 <p>Các đơn hàng mới nhất của cửa hàng</p>
                             </div>
-                            <span className="admin-dash-view-all">4 đơn</span>
+                            <Link to="/admin/orders" className="admin-dash-view-all">Xem tất cả ({adminOrdersData.length}) →</Link>
                         </div>
                         <div className="admin-dash-table-wrap">
                             <table>
@@ -145,11 +106,14 @@ function AdminDashboard() {
                                     <tr><th>Mã đơn</th><th>Khách hàng</th><th>Tổng tiền</th><th>Trạng thái</th></tr>
                                 </thead>
                                 <tbody>
-                                    {recentOrders.map((order) => (
-                                        <tr key={order.code}>
-                                            <td><strong>#{order.code}</strong><small>{order.date}</small></td>
-                                            <td>{order.customer}</td>
-                                            <td>{order.amount}</td>
+                                    {adminOrdersData.map((order) => (
+                                        <tr key={order.id}>
+                                            <td><Link className="admin-order-code-link" to={`/admin/orders/${order.id}`}><strong>#{order.id}</strong></Link><small>{order.date}</small></td>
+                                            <td>{order.customer.name}</td>
+                                            <td>{order.items.reduce((total, item) => {
+                                                const product = productsData.find((entry) => entry.id === item.productId);
+                                                return total + product.price * item.quantity;
+                                            }, 0).toLocaleString("vi-VN")}đ</td>
                                             <td><span className={`admin-dash-status ${order.tone}`}>{order.status}</span></td>
                                         </tr>
                                     ))}
@@ -182,6 +146,45 @@ function AdminDashboard() {
                 </div>
             </main>
         </div>
+    );
+}
+
+export function AdminSidebar({ activeSection }) {
+    return (
+        <aside className="admin-dash-sidebar">
+            <Link to="/" className="admin-dash-brand">
+                <span className="admin-dash-brand-mark" aria-hidden="true">⚙</span>
+                <span>BikeTrend<small>ADMIN</small></span>
+            </Link>
+
+            <div className="admin-dash-nav-label">MENU</div>
+            <nav className="admin-dash-nav" aria-label="Điều hướng admin">
+                <Link className={activeSection === "overview" ? "active" : ""} to="/admin">
+                    <AdminIcon name="overview" />
+                    Tổng quan
+                </Link>
+                <Link className={activeSection === "orders" ? "active" : ""} to="/admin/orders">
+                    <AdminIcon name="orders" />
+                    Đơn hàng gần đây
+                </Link>
+                <Link to="/admin#products">
+                    <AdminIcon name="products" />
+                    Sản phẩm nổi bật
+                </Link>
+            </nav>
+
+            <div className="admin-dash-sidebar-bottom">
+                <div className="admin-dash-user">
+                    <span className="admin-dash-user-avatar">A</span>
+                    <span><strong>Quản trị viên</strong><small>Quản lý cửa hàng</small></span>
+                </div>
+                <Link to="/" className="admin-dash-store-link">
+                    <AdminIcon name="store" />
+                    Về cửa hàng
+                    <span aria-hidden="true">↗</span>
+                </Link>
+            </div>
+        </aside>
     );
 }
 

@@ -121,6 +121,7 @@ function Header() {
                         <a href="#products" onClick={() => setOpenMenu(false)}>Sản phẩm</a>
                         <a href="#story" onClick={() => setOpenMenu(false)}>Về BikeTrend</a>
                         <Link to="/journal" onClick={() => setOpenMenu(false)}>Tin tức</Link>
+                        <Link className="admin-nav-link" to="/admin" onClick={() => setOpenMenu(false)}>Admin</Link>
                     </nav>
 
                     <div className="actions">
