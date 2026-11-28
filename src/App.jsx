@@ -23,6 +23,7 @@ import AdminDashboard from "./pages/AdminDashboard.jsx";
 import AdminOrderDetail from "./pages/AdminOrderDetail.jsx";
 import AdminOrders from "./pages/AdminOrders.jsx";
 import AdminProducts from "./pages/AdminProducts.jsx";
+import AdminReports from "./pages/AdminReports.jsx";
 
 function AppLayout() {
   const { pathname } = useLocation();
@@ -53,6 +54,7 @@ function AppLayout() {
         <Route path="/admin/orders" element={<AdminOrders />} />
         <Route path="/admin/orders/:orderId" element={<AdminOrderDetail />} />
         <Route path="/admin/products" element={<AdminProducts />} />
+        <Route path="/admin/reports" element={<AdminReports />} />
         <Route path="/admin" element={<AdminDashboard />} />
       </Routes>
       {!isAdminPage && (
