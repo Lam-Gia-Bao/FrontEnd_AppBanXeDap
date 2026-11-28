@@ -2,19 +2,35 @@ import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { productsData } from "../data/bikesData";
 
-const productGallery = [
-    "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=1200&q=85",
-    "https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=1200&q=85",
-    "https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=1200&q=85",
-];
-
 function ProductDetail() {
     const { id } = useParams();
     const navigate = useNavigate();
     const product = productsData.find((item) => item.id === Number(id)) || productsData[0];
+    const gallery = [product.image];
+    for (let i = 0; i < productsData.length; i++) {
+        if (productsData[i].category === product.category && productsData[i].id !== product.id) {
+            gallery.push(productsData[i].image);
+        }
+    }
     const [activeImage, setActiveImage] = useState(0);
     const [quantity, setQuantity] = useState(1);
     const [activeTab, setActiveTab] = useState("description");
+    const [wishlistIds, setWishlistIds] = useState(() => {
+        const saved = localStorage.getItem("wishlistBikes");
+        return saved ? JSON.parse(saved) : [];
+    });
+    const isLiked = wishlistIds.includes(product.id);
+
+    const toggleWishlist = () => {
+        let updatedList;
+        if (isLiked) {
+            updatedList = wishlistIds.filter(id => id !== product.id);
+        } else {
+            updatedList = [...wishlistIds, product.id];
+        }
+        setWishlistIds(updatedList);
+        localStorage.setItem("wishlistBikes", JSON.stringify(updatedList));
+    };
 
     const addToCart = () => {
         const savedCart = JSON.parse(localStorage.getItem("bikeTrendCart") || "[]");
@@ -52,12 +68,12 @@ function ProductDetail() {
                     <div className="product-gallery">
                         <div className="product-main-image">
                             <span className="detail-badge">{product.badge || "NỔI BẬT"}</span>
-                            <img src={productGallery[activeImage]} alt={product.name} />
+                            <img src={gallery[activeImage]} alt={product.name} />
                         </div>
                         <div className="product-thumbnails">
-                            {productGallery.map((image, index) => (
+                            {gallery.map((image, index) => (
                                 <button
-                                    key={image}
+                                    key={index}
                                     className={activeImage === index ? "active" : ""}
                                     type="button"
                                     onClick={() => setActiveImage(index)}
@@ -96,7 +112,9 @@ function ProductDetail() {
                             </div>
                             <button className="button detail-cart-button" type="button" onClick={addToCart}>Thêm vào giỏ hàng</button>
                             <button className="button detail-buy-button" type="button" onClick={buyNow}>Mua ngay</button>
-                            <button className="detail-heart" type="button" aria-label="Thêm vào yêu thích">♡</button>
+                            <button className={`detail-heart ${isLiked ? "active" : ""}`} type="button" aria-label="Thêm vào yêu thích" onClick={toggleWishlist}>
+                                {isLiked ? "♥" : "♡"}
+                            </button>
                         </div>
                         <div className="detail-benefits">
                             <span>✓ Miễn phí giao hàng toàn quốc</span>
@@ -138,7 +156,7 @@ function ProductDetail() {
                         <Link className="text-link" to="/shop">Xem tất cả</Link>
                     </div>
                     <div className="product-grid">
-                        {productsData.filter((item) => item.id !== product.id).slice(0, 3).map((item) => (
+                        {productsData.filter((item) => item.id !== product.id && item.category === product.category).slice(0, 3).map((item) => (
                             <Link to={`/product/${item.id}`} className="product-card" key={item.id}>
                                 <div className="product-photo">
                                     {item.badge && <span className="badge">{item.badge}</span>}

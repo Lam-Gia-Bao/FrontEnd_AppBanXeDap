@@ -15,10 +15,10 @@ function Footer() {
                     <div>
                         <h4>Khám phá</h4>
                         <ul>
-                            <li><a href="#products">Xe đạp thể thao</a></li>
-                            <li><a href="#products">Xe đạp thành phố</a></li>
-                            <li><a href="#products">Xe đạp điện</a></li>
-                            <li><a href="#products">Phụ kiện</a></li>
+                            <li><Link to="/shop?category=Xe địa hình">Xe địa hình</Link></li>
+                            <li><Link to="/shop?category=Xe đua">Xe đua</Link></li>
+                            <li><Link to="/shop?category=Xe đạp điện">Xe đạp điện</Link></li>
+                            <li><Link to="/shop?category=Phụ kiện">Phụ kiện</Link></li>
                         </ul>
                     </div>
 
