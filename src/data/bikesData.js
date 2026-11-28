@@ -1,15 +1,15 @@
 export const categoriesData = [
-    { id: 1, name: "Tất cả", image: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=600&q=80" },
-    { id: 2, name: "Xe địa hình", image: "https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=600&q=80" },
-    { id: 3, name: "Xe đua", image: "https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=600&q=80" },
-    { id: 4, name: "Xe touring", image: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=600&q=80" },
-    { id: 5, name: "Xe thành phố", image: "https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=600&q=80" },
-    { id: 6, name: "Xe fixed gear", image: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=600&q=80" },
-    { id: 7, name: "Xe đạp gấp", image: "https://images.unsplash.com/photo-1505705694340-019e1e4e6f4a?auto=format&fit=crop&w=600&q=80" },
-    { id: 8, name: "Xe BMX", image: "https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=600&q=80" },
-    { id: 9, name: "Xe đạp điện", image: "https://images.unsplash.com/photo-1624243519828-52a0f2c88af3?q=80&w=600&auto=format&fit=crop" },
-    { id: 10, name: "Xe phổ thông", image: "https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=600&q=80" },
-    { id: 11, name: "Phụ kiện", image: "https://images.unsplash.com/photo-1593764592116-bfb2a97c642a?auto=format&fit=crop&w=600&q=80" }
+    { id: 1, name: "Tất cả", image: "/images/products/thanh-pho-1.jpg" },
+    { id: 2, name: "Xe địa hình", image: "/images/products/dia-hinh-1.jpg" },
+    { id: 3, name: "Xe đua", image: "/images/products/dua-1.jpg" },
+    { id: 4, name: "Xe touring", image: "/images/products/touring-1.jpg" },
+    { id: 5, name: "Xe thành phố", image: "/images/products/thanh-pho-1.jpg" },
+    { id: 6, name: "Xe fixed gear", image: "/images/products/fixed-1.jpg" },
+    { id: 7, name: "Xe đạp gấp", image: "/images/products/gap-1.jpg" },
+    { id: 8, name: "Xe BMX", image: "/images/products/bmx-1.jpg" },
+    { id: 9, name: "Xe đạp điện", image: "/images/products/dien-1.jpg" },
+    { id: 10, name: "Xe phổ thông", image: "/images/products/pho-thong-1.jpg" },
+    { id: 11, name: "Phụ kiện", image: "/images/products/mu-bao-hiem.jpg" }
 ];
 
 export const productsData = [
@@ -59,9 +59,9 @@ export const productsData = [
     { id: 27, name: "BikeTrend Classic 26", category: "Xe phổ thông", desc: "Khung thép bền · Yên lò xo êm", price: 2650000, priceFormatted: "2.650.000đ", badge: "", image: "/images/products/pho-thong-3.jpg" },
 
     // phu kien
-    { id: 28, name: "Mũ bảo hiểm BikeTrend Safe", category: "Phụ kiện", desc: "Siêu nhẹ · 18 lỗ thoáng khí", price: 650000, priceFormatted: "650.000đ", badge: "BÁN CHẠY", image: "https://images.unsplash.com/photo-1558981359-219d6364c9c8?auto=format&fit=crop&w=800&q=85" },
-    { id: 29, name: "Đèn pha LED BikeTrend 800Lm", category: "Phụ kiện", desc: "Chống nước · Sạc Type-C", price: 450000, priceFormatted: "450.000đ", badge: "", image: "https://images.unsplash.com/photo-1558981359-219d6364c9c8?auto=format&fit=crop&w=800&q=85" },
-    { id: 30, name: "Khóa số BikeGuard", category: "Phụ kiện", desc: "Cáp thép bọc nhựa · 5 số bảo mật", price: 320000, priceFormatted: "320.000đ", badge: "", image: "https://images.unsplash.com/photo-1593764592116-bfb2a97c642a?auto=format&fit=crop&w=800&q=85" }
+    { id: 28, name: "Mũ bảo hiểm BikeTrend Safe", category: "Phụ kiện", desc: "Siêu nhẹ · 18 lỗ thoáng khí", price: 650000, priceFormatted: "650.000đ", badge: "BÁN CHẠY", image: "/images/products/mu-bao-hiem.jpg" },
+    { id: 29, name: "Đèn pha LED BikeTrend 800Lm", category: "Phụ kiện", desc: "Chống nước · Sạc Type-C", price: 450000, priceFormatted: "450.000đ", badge: "", image: "/images/products/den-pha.jpg" },
+    { id: 30, name: "Khóa số BikeGuard", category: "Phụ kiện", desc: "Cáp thép bọc nhựa · 5 số bảo mật", price: 320000, priceFormatted: "320.000đ", badge: "", image: "/images/products/khoa-so.jpg" }
 ];
 
 export const journalData = [
