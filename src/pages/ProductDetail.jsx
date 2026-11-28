@@ -15,6 +15,22 @@ function ProductDetail() {
     const [activeImage, setActiveImage] = useState(0);
     const [quantity, setQuantity] = useState(1);
     const [activeTab, setActiveTab] = useState("description");
+    const [wishlistIds, setWishlistIds] = useState(() => {
+        const saved = localStorage.getItem("wishlistBikes");
+        return saved ? JSON.parse(saved) : [];
+    });
+    const isLiked = wishlistIds.includes(product.id);
+
+    const toggleWishlist = () => {
+        let updatedList;
+        if (isLiked) {
+            updatedList = wishlistIds.filter(id => id !== product.id);
+        } else {
+            updatedList = [...wishlistIds, product.id];
+        }
+        setWishlistIds(updatedList);
+        localStorage.setItem("wishlistBikes", JSON.stringify(updatedList));
+    };
 
     const addToCart = () => {
         const savedCart = JSON.parse(localStorage.getItem("bikeTrendCart") || "[]");
@@ -96,7 +112,9 @@ function ProductDetail() {
                             </div>
                             <button className="button detail-cart-button" type="button" onClick={addToCart}>Thêm vào giỏ hàng</button>
                             <button className="button detail-buy-button" type="button" onClick={buyNow}>Mua ngay</button>
-                            <button className="detail-heart" type="button" aria-label="Thêm vào yêu thích">♡</button>
+                            <button className={`detail-heart ${isLiked ? "active" : ""}`} type="button" aria-label="Thêm vào yêu thích" onClick={toggleWishlist}>
+                                {isLiked ? "♥" : "♡"}
+                            </button>
                         </div>
                         <div className="detail-benefits">
                             <span>✓ Miễn phí giao hàng toàn quốc</span>

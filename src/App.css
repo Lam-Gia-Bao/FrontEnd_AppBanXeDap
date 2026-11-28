@@ -34,6 +34,7 @@
   .detail-buy-button { flex: 1; margin: 0; border: 1px solid var(--lime); color: var(--green-dark); background: var(--lime); }
   .detail-buy-button:hover { background: #e3f475; }
   .detail-heart { width: 46px; border: 1px solid var(--line); color: var(--green); background: #fff; cursor: pointer; font-size: 24px; }
+  .detail-heart.active { color: #d9383a; }
   .detail-benefits { display: grid; gap: 8px; color: var(--muted); font-size: 12px; }
   .detail-lower { max-width: 760px; padding: 27px 0 55px; border-top: 1px solid var(--line); }
   .detail-tabs { display: flex; gap: 30px; border-bottom: 1px solid var(--line); }
