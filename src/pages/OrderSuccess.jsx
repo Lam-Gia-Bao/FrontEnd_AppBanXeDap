@@ -8,47 +8,67 @@ function OrderSuccess() {
     const quantity = Number(searchParams.get("quantity")) || 1;
     const subtotal = product.price * quantity;
     const orderCode = "BT" + String(91339 + product.id).padStart(5, "0");
+    const formattedSubtotal = `${subtotal.toLocaleString("vi-VN")}đ`;
 
     return (
         <main className="success-page">
             <section className="success-hero">
-                <div className="success-brand"><span>↗</span>BikeTrend</div>
-                <div className="success-check" aria-hidden="true">✓</div>
+                <Link to="/" className="success-brand">
+                    <span className="logo-mark" aria-hidden="true">⚙</span>
+                    BikeTrend
+                </Link>
+                <div className="success-check" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <path d="m5 12.5 4.5 4.5L19 7" />
+                    </svg>
+                </div>
                 <h1>Cảm ơn bạn đã đặt hàng</h1>
-                <p>Một email xác nhận đã được gửi tới<br /><strong>khách hàng của bạn.</strong><br />Xin vui lòng kiểm tra email của bạn</p>
+                <p>Đơn hàng của bạn đã được ghi nhận.<br />BikeTrend sẽ sớm liên hệ để xác nhận thông tin giao hàng.</p>
             </section>
 
-            <section className="success-order">
-                <div className="success-order-heading">
-                    <h2>Đơn hàng #{orderCode} ({quantity})</h2>
-                    <Link to={`/product/${product.id}`}>Xem chi tiết⌃</Link>
-                </div>
-                <div className="success-product">
-                    <div className="success-product-image">
-                        <img src={product.image} alt={product.name} />
-                        <span>{quantity}</span>
+            <div className="success-layout">
+                <section className="success-order">
+                    <div className="success-order-heading">
+                        <div>
+                            <span className="success-order-label">Mã đơn hàng</span>
+                            <h2>#{orderCode}</h2>
+                        </div>
+                        <Link to={`/product/${product.id}`}>Xem sản phẩm <span aria-hidden="true">→</span></Link>
                     </div>
-                    <div className="success-product-info">
-                        <strong>{product.name}</strong>
-                        <small>{product.desc}</small>
+                    <div className="success-product">
+                        <div className="success-product-image">
+                            <img src={product.image} alt={product.name} />
+                            <span>{quantity}</span>
+                        </div>
+                        <div className="success-product-info">
+                            <strong>{product.name}</strong>
+                            <small>{product.desc}</small>
+                        </div>
+                        <strong className="success-product-price">{formattedSubtotal}</strong>
                     </div>
-                    <strong className="success-product-price">{product.priceFormatted}</strong>
-                </div>
-                <div className="success-costs">
-                    <div><span>Khuyến mãi</span><strong>0đ</strong></div>
-                    <div><span>Tạm tính</span><strong>{subtotal.toLocaleString("vi-VN")}đ</strong></div>
-                    <div><span>Phí vận chuyển</span><strong>Miễn phí</strong></div>
-                    <div className="success-grand-total"><span>Tổng cộng</span><strong>{subtotal.toLocaleString("vi-VN")}đ</strong></div>
-                </div>
-            </section>
+                    <div className="success-costs">
+                        <div><span>Khuyến mãi</span><strong>0đ</strong></div>
+                        <div><span>Tạm tính</span><strong>{formattedSubtotal}</strong></div>
+                        <div><span>Phí vận chuyển</span><strong>Miễn phí</strong></div>
+                        <div className="success-grand-total"><span>Tổng cộng</span><strong>{formattedSubtotal}</strong></div>
+                    </div>
+                </section>
 
-            <section className="success-customer">
-                <h2>Thông tin mua hàng</h2>
-                <p>Khách hàng BikeTrend</p>
-                <p>Thông tin giao hàng sẽ được xác nhận qua email và điện thoại.</p>
-            </section>
-
-            <Link to="/" className="button success-home-button">Tiếp tục mua sắm</Link>
+                <aside className="success-sidebar">
+                    <section className="success-customer">
+                        <span className="success-customer-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="8" r="3.5" />
+                                <path d="M5 20c.7-3.1 3.2-5 7-5s6.3 1.9 7 5" />
+                            </svg>
+                        </span>
+                        <h2>Tiếp theo là gì?</h2>
+                        <p>Nhân viên BikeTrend sẽ liên hệ để xác nhận đơn hàng và thời gian giao dự kiến.</p>
+                    </section>
+                    <Link to="/shop" className="button success-home-button">Tiếp tục mua sắm <span>→</span></Link>
+                    <Link to="/" className="success-back-home">Về trang chủ</Link>
+                </aside>
+            </div>
         </main>
     );
 }
