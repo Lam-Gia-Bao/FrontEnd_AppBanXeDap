@@ -67,7 +67,10 @@ function AdminDashboard() {
                             <h2>Doanh thu</h2>
                             <p>Thống kê doanh thu trong 7 ngày gần nhất</p>
                         </div>
-                        <span className="admin-dash-period">7 ngày gần nhất <span aria-hidden="true">⌄</span></span>
+                        <div className="admin-dash-panel-actions">
+                            <span className="admin-dash-period">7 ngày gần nhất</span>
+                            <Link to="/admin/reports" className="admin-dash-view-all">Xem báo cáo →</Link>
+                        </div>
                     </div>
                     <div className="admin-dash-chart">
                         <div className="admin-dash-chart-scale" aria-hidden="true">
@@ -166,6 +169,10 @@ export function AdminSidebar({ activeSection }) {
                     <AdminIcon name="products" />
                     Sản phẩm nổi bật
                 </Link>
+                <Link className={activeSection === "reports" ? "active" : ""} to="/admin/reports">
+                    <AdminIcon name="reports" />
+                    Báo cáo thống kê
+                </Link>
             </nav>
 
             <div className="admin-dash-sidebar-bottom">
@@ -191,6 +198,7 @@ function AdminIcon({ name }) {
         revenue: <><path d="M3 17 9 11l4 4 8-9" /><path d="M15 6h6v6" /></>,
         customers: <><circle cx="9" cy="8" r="3" /><path d="M3 20c.5-3 2.5-5 6-5s5.5 2 6 5M16 5.5a3 3 0 0 1 0 5.8M18 15c1.8.8 2.8 2.4 3 5" /></>,
         store: <><path d="M3 10h18l-1.5-6h-15z" /><path d="M5 10v10h14V10M9 20v-6h6v6" /></>,
+        reports: <><path d="M4 19V5M4 19h17" /><path d="M8 15v-4M13 15V7M18 15V9" /></>,
     };
 
     return (
