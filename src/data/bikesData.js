@@ -44,19 +44,19 @@ export const productsData = [
     { id: 18, name: "BikeTrend Fold Light", category: "Xe đạp gấp", desc: "Khung nhôm · Nặng chỉ 10kg", price: 9800000, priceFormatted: "9.800.000đ", badge: "MỚI", image: "/images/products/gap-3.jpg" },
 
     // xe bmx
-    { id: 19, name: "BikeTrend BMX Street", category: "Xe BMX", desc: "Bánh 20 inch · Có pegs đứng biểu diễn", price: 4590000, priceFormatted: "4.590.000đ", badge: "", image: "https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=800&q=85" },
-    { id: 20, name: "BikeTrend BMX Jump", category: "Xe BMX", desc: "Khung thép chịu lực · Cổ lái xoay 360 độ", price: 5990000, priceFormatted: "5.990.000đ", badge: "NỔI BẬT", image: "https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=800&q=85" },
-    { id: 21, name: "BikeTrend BMX Kid", category: "Xe BMX", desc: "Bánh 18 inch · Cho người mới tập", price: 3290000, priceFormatted: "3.290.000đ", badge: "", image: "https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=800&q=85" },
+    { id: 19, name: "BikeTrend BMX Street", category: "Xe BMX", desc: "Bánh 20 inch · Có pegs đứng biểu diễn", price: 4590000, priceFormatted: "4.590.000đ", badge: "", image: "/images/products/bmx-1.jpg" },
+    { id: 20, name: "BikeTrend BMX Jump", category: "Xe BMX", desc: "Khung thép chịu lực · Cổ lái xoay 360 độ", price: 5990000, priceFormatted: "5.990.000đ", badge: "NỔI BẬT", image: "/images/products/bmx-2.jpg" },
+    { id: 21, name: "BikeTrend BMX Kid", category: "Xe BMX", desc: "Bánh 18 inch · Cho người mới tập", price: 3290000, priceFormatted: "3.290.000đ", badge: "", image: "/images/products/bmx-3.jpg" },
 
     // xe dap dien (tro luc)
-    { id: 22, name: "BikeTrend E-City", category: "Xe đạp điện", desc: "Pin 36V · Đi được khoảng 50km", price: 15990000, priceFormatted: "15.990.000đ", badge: "", image: "https://images.unsplash.com/photo-1624243519828-52a0f2c88af3?q=80&w=800&auto=format&fit=crop" },
-    { id: 23, name: "BikeTrend E-Fold Mini", category: "Xe đạp điện", desc: "Xe điện gấp gọn · Pin Lithium", price: 16500000, priceFormatted: "16.500.000đ", badge: "MỚI", image: "https://images.unsplash.com/photo-1505705694340-019e1e4e6f4a?auto=format&fit=crop&w=800&q=85" },
-    { id: 24, name: "BikeTrend E-Cargo Plus", category: "Xe đạp điện", desc: "Động cơ 500W · Quãng đường 70km", price: 21900000, priceFormatted: "21.900.000đ", badge: "BÁN CHẠY", image: "https://images.unsplash.com/photo-1624243519828-52a0f2c88af3?q=80&w=800&auto=format&fit=crop" },
+    { id: 22, name: "BikeTrend E-City", category: "Xe đạp điện", desc: "Pin 36V · Đi được khoảng 50km", price: 15990000, priceFormatted: "15.990.000đ", badge: "", image: "/images/products/dien-1.jpg" },
+    { id: 23, name: "BikeTrend E-Fold Mini", category: "Xe đạp điện", desc: "Xe điện gấp gọn · Pin Lithium", price: 16500000, priceFormatted: "16.500.000đ", badge: "MỚI", image: "/images/products/dien-2.jpg" },
+    { id: 24, name: "BikeTrend E-Cargo Plus", category: "Xe đạp điện", desc: "Động cơ 500W · Quãng đường 70km", price: 21900000, priceFormatted: "21.900.000đ", badge: "BÁN CHẠY", image: "/images/products/dien-3.jpg" },
 
     // xe pho thong
-    { id: 25, name: "BikeTrend Học Sinh 24", category: "Xe phổ thông", desc: "Bánh 24 inch · Có giỏ và baga", price: 2190000, priceFormatted: "2.190.000đ", badge: "BÁN CHẠY", image: "https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=800&q=85" },
-    { id: 26, name: "BikeTrend Mini 20", category: "Xe phổ thông", desc: "Khung thấp · Dễ lên xuống xe", price: 1890000, priceFormatted: "1.890.000đ", badge: "", image: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=800&q=85" },
-    { id: 27, name: "BikeTrend Classic 26", category: "Xe phổ thông", desc: "Khung thép bền · Yên lò xo êm", price: 2650000, priceFormatted: "2.650.000đ", badge: "", image: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=800&q=85" },
+    { id: 25, name: "BikeTrend Học Sinh 24", category: "Xe phổ thông", desc: "Bánh 24 inch · Có giỏ và baga", price: 2190000, priceFormatted: "2.190.000đ", badge: "BÁN CHẠY", image: "/images/products/pho-thong-1.jpg" },
+    { id: 26, name: "BikeTrend Mini 20", category: "Xe phổ thông", desc: "Khung thấp · Dễ lên xuống xe", price: 1890000, priceFormatted: "1.890.000đ", badge: "", image: "/images/products/pho-thong-2.jpg" },
+    { id: 27, name: "BikeTrend Classic 26", category: "Xe phổ thông", desc: "Khung thép bền · Yên lò xo êm", price: 2650000, priceFormatted: "2.650.000đ", badge: "", image: "/images/products/pho-thong-3.jpg" },
 
     // phu kien
     { id: 28, name: "Mũ bảo hiểm BikeTrend Safe", category: "Phụ kiện", desc: "Siêu nhẹ · 18 lỗ thoáng khí", price: 650000, priceFormatted: "650.000đ", badge: "BÁN CHẠY", image: "https://images.unsplash.com/photo-1558981359-219d6364c9c8?auto=format&fit=crop&w=800&q=85" },
