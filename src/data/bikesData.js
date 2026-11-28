@@ -14,19 +14,19 @@ export const categoriesData = [
 
 export const productsData = [
     // xe dia hinh
-    { id: 1, name: "BikeTrend Explorer 27.5", category: "Xe địa hình", desc: "Khung nhôm · 21 tốc độ · Phuộc trước", price: 7890000, priceFormatted: "7.890.000đ", badge: "BÁN CHẠY", image: "https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=800&q=85" },
-    { id: 2, name: "BikeTrend Mountain Pro 29", category: "Xe địa hình", desc: "Phanh đĩa dầu · Phuộc khóa hành trình", price: 13500000, priceFormatted: "13.500.000đ", badge: "NỔI BẬT", image: "https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=800&q=85" },
-    { id: 3, name: "BikeTrend Trail Full 29", category: "Xe địa hình", desc: "Giảm xóc trước sau · Bánh 29 inch", price: 21900000, priceFormatted: "21.900.000đ", badge: "CAO CẤP", image: "https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=800&q=85" },
+    { id: 1, name: "BikeTrend Explorer 27.5", category: "Xe địa hình", desc: "Khung nhôm · 21 tốc độ · Phuộc trước", price: 7890000, priceFormatted: "7.890.000đ", badge: "BÁN CHẠY", image: "/images/products/dia-hinh-1.jpg"},
+    { id: 2, name: "BikeTrend Mountain Pro 29", category: "Xe địa hình", desc: "Phanh đĩa dầu · Phuộc khóa hành trình", price: 13500000, priceFormatted: "13.500.000đ", badge: "NỔI BẬT", image: "/images/products/dia-hinh-2.jpg" },
+    { id: 3, name: "BikeTrend Trail Full 29", category: "Xe địa hình", desc: "Giảm xóc trước sau · Bánh 29 inch", price: 21900000, priceFormatted: "21.900.000đ", badge: "CAO CẤP", image: "/images/products/dia-hinh-3.jpg" },
 
     // xe dua
-    { id: 4, name: "BikeTrend Road Sport", category: "Xe đua", desc: "Ghi đông cong · Shimano 16 tốc độ", price: 12900000, priceFormatted: "12.900.000đ", badge: "", image: "https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=800&q=85" },
-    { id: 5, name: "BikeTrend Aero Carbon", category: "Xe đua", desc: "Khung sợi carbon · Nặng 8.2kg", price: 28500000, priceFormatted: "28.500.000đ", badge: "CAO CẤP", image: "https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=800&q=85" },
-    { id: 6, name: "BikeTrend Speed 300", category: "Xe đua", desc: "Khung nhôm nhẹ · Lốp 700x25C", price: 15400000, priceFormatted: "15.400.000đ", badge: "MỚI", image: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=800&q=85" },
+    { id: 4, name: "BikeTrend Road Sport", category: "Xe đua", desc: "Ghi đông cong · Shimano 16 tốc độ", price: 12900000, priceFormatted: "12.900.000đ", badge: "", image: "/images/products/dua-1.jpg" },
+    { id: 5, name: "BikeTrend Aero Carbon", category: "Xe đua", desc: "Khung sợi carbon · Nặng 8.2kg", price: 28500000, priceFormatted: "28.500.000đ", badge: "CAO CẤP", image: "/images/products/dua-2.jpg" },
+    { id: 6, name: "BikeTrend Speed 300", category: "Xe đua", desc: "Khung nhôm nhẹ · Lốp 700x25C", price: 15400000, priceFormatted: "15.400.000đ", badge: "MỚI", image: "/images/products/dua-3.jpg" },
 
     // xe touring
-    { id: 7, name: "BikeTrend Touring X1", category: "Xe touring", desc: "Baga sau chở đồ · Chắn bùn hai bánh", price: 10800000, priceFormatted: "10.800.000đ", badge: "", image: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=800&q=85" },
-    { id: 8, name: "BikeTrend Trekking 700", category: "Xe touring", desc: "Khung thép Cr-Mo · Dáng ngồi thoải mái", price: 12200000, priceFormatted: "12.200.000đ", badge: "MỚI", image: "https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=800&q=85" },
-    { id: 9, name: "BikeTrend Long Road", category: "Xe touring", desc: "Lốp 700x40C · Đi đường dài", price: 14600000, priceFormatted: "14.600.000đ", badge: "", image: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=800&q=85" },
+    { id: 7, name: "BikeTrend Touring X1", category: "Xe touring", desc: "Baga sau chở đồ · Chắn bùn hai bánh", price: 10800000, priceFormatted: "10.800.000đ", badge: "", image: "/images/products/touring-1.jpg" },
+    { id: 8, name: "BikeTrend Trekking 700", category: "Xe touring", desc: "Khung thép Cr-Mo · Dáng ngồi thoải mái", price: 12200000, priceFormatted: "12.200.000đ", badge: "MỚI", image: "/images/products/touring-2.jpg" },
+    { id: 9, name: "BikeTrend Long Road", category: "Xe touring", desc: "Lốp 700x40C · Đi đường dài", price: 14600000, priceFormatted: "14.600.000đ", badge: "", image: "/images/products/touring-3.jpg" },
 
     // xe thanh pho (hybrid / city)
     { id: 10, name: "BikeTrend Urban One", category: "Xe thành phố", desc: "Tay lái ngang · Khung nhôm gọn nhẹ", price: 6490000, priceFormatted: "6.490.000đ", badge: "BÁN CHẠY", image: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=800&q=85" },
