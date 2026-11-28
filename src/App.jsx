@@ -18,6 +18,7 @@ import Contact from "./pages/Contact.jsx";
 import FeedbackBar from "./components/FeedbackBar.jsx";
 import Cart from "./pages/Cart.jsx";
 import CartToast from "./components/CartToast.jsx";
+import Account from "./pages/Account.jsx";
 
 function App() {
   return (
@@ -29,6 +30,9 @@ function App() {
                   <Route path="/shop" element={<Shop />} />
                   <Route path="/login" element={<Auth />} />
                   <Route path="/register" element={<Auth />} />
+                  <Route path="/account" element={<Account />} />
+                  <Route path="/account/orders" element={<Account />} />
+                  <Route path="/account/password" element={<Account />} />
                   <Route path="/product/:id" element={<ProductDetail />} />
                   <Route path="/checkout" element={<Checkout />} />
                   <Route path="/checkout/success" element={<OrderSuccess />} />

@@ -135,6 +135,46 @@
     .copyright { display: flex; justify-content: space-between; border-top: 1px solid #375746; padding-top: 20px; color: #81998a; font-size: 12px; }
     .toast { position: fixed; right: 24px; bottom: 25px; z-index: 30; padding: 14px 20px; color: white; background: var(--green-dark); box-shadow: var(--shadow); transform: translateY(120px); transition: transform .3s; }
     .toast.show { transform: translateY(0); }
+    .account-menu-wrap { position: relative; }
+    .account-popover { position: absolute; top: calc(100% + 13px); right: 0; z-index: 25; width: 242px; padding: 10px 0; border: 1px solid var(--line); background: var(--white); box-shadow: var(--shadow); }
+    .account-popover-profile { display: flex; align-items: center; gap: 12px; padding: 8px 15px 14px; border-bottom: 1px solid var(--line); }
+    .account-popover-profile > span:last-child, .account-sidebar-profile > span:last-child { display: grid; gap: 1px; }
+    .account-popover-profile small, .account-sidebar-profile small { color: var(--muted); font-size: 13px; }
+    .account-popover-profile strong, .account-sidebar-profile strong { color: var(--ink); font-size: 16px; line-height: 1.3; }
+    .account-popover-avatar, .account-sidebar-avatar { display: grid; flex: 0 0 auto; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: #fff; background: var(--lime); }
+    .account-popover-avatar svg, .account-sidebar-avatar svg { width: 24px; height: 24px; fill: currentColor; stroke: none; }
+    .account-popover-link { display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 8px 15px; color: var(--ink); font-size: 14px; transition: background .2s, color .2s; }
+    .account-popover-link:hover, .account-popover-link:focus-visible { color: var(--green); background: #f3f5ef; }
+    .account-popover-link svg, .account-sidebar-nav svg, .account-empty-orders > svg { width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+    .account-popover-link.account-logout { margin-top: 5px; border-top: 1px solid var(--line); padding-top: 11px; }
+    .account-page { padding-top: 54px; padding-bottom: 80px; }
+    .account-page-heading { margin-bottom: 30px; }
+    .account-page-heading h1 { max-width: none; margin: 10px 0; font-size: clamp(32px, 4vw, 44px); letter-spacing: -1.5px; }
+    .account-page-heading p, .account-content-heading p { color: var(--muted); }
+    .account-layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); align-items: start; gap: 24px; }
+    .account-sidebar, .account-content { border: 1px solid var(--line); background: var(--white); }
+    .account-sidebar-profile { display: flex; align-items: center; gap: 13px; padding: 19px 18px; border-bottom: 1px solid var(--line); }
+    .account-sidebar-avatar { width: 44px; height: 44px; }
+    .account-sidebar-nav { display: grid; gap: 3px; padding: 10px; }
+    .account-sidebar-nav a { display: flex; align-items: center; gap: 11px; min-height: 43px; padding: 9px 10px; color: var(--ink); font-size: 14px; }
+    .account-sidebar-nav a:hover, .account-sidebar-nav a.active { color: var(--green); background: #f3f5ef; }
+    .account-sidebar-nav a.active { font-weight: 700; }
+    .account-sidebar-nav .account-sidebar-logout { margin-top: 5px; border-top: 1px solid var(--line); padding-top: 13px; }
+    .account-content { min-height: 330px; padding: 28px; }
+    .account-content-heading { margin-bottom: 25px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .account-content-heading h2 { margin-bottom: 8px; font-size: 26px; letter-spacing: -.8px; }
+    .account-form { display: grid; max-width: 540px; gap: 18px; }
+    .account-form label { display: grid; gap: 7px; color: var(--ink); font-size: 13px; font-weight: 600; }
+    .account-form input { width: 100%; min-height: 44px; padding: 11px 13px; border: 1px solid var(--line); color: var(--ink); background: #fff; font: 14px "Roboto", sans-serif; outline: none; }
+    .account-form input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(33,79,58,.1); }
+    .account-save-button { justify-self: start; min-height: 44px; padding: 0 20px; border: 0; color: #fff; background: var(--green); cursor: pointer; font: 600 14px "Roboto", sans-serif; }
+    .account-save-button:hover { background: var(--green-dark); }
+    .account-notice { margin-top: 16px; color: var(--green); font-size: 13px; }
+    .account-empty-orders { display: grid; justify-items: center; padding: 25px 10px; text-align: center; }
+    .account-empty-orders > svg { width: 32px; height: 32px; margin-bottom: 13px; color: var(--green); }
+    .account-empty-orders h3 { margin-bottom: 7px; font-size: 20px; letter-spacing: -.5px; }
+    .account-empty-orders p { color: var(--muted); font-size: 14px; }
+    .account-empty-orders .button { margin-top: 18px; }
     @media (max-width: 800px) {
       .container, .hero-inner { width: min(100% - 32px, 600px); }
       .top-links { display: none; }
@@ -160,6 +200,11 @@
       .story-photo img { height: 320px; }
       .footer-main { grid-template-columns: 1fr 1fr; }
       .auth-card { padding: 32px 24px; }
+      .account-page { padding-top: 38px; }
+      .account-layout { grid-template-columns: 1fr; }
+      .account-sidebar-nav { grid-template-columns: 1fr 1fr; }
+      .account-sidebar-nav .account-sidebar-logout { margin-top: 0; border-top: 0; padding-top: 9px; }
+      .account-content { padding: 22px 18px; }
     }
     @media (max-width: 460px) {
       .section { padding: 65px 0; }

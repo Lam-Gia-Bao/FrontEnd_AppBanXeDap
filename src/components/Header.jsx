@@ -5,6 +5,7 @@ import { productsData } from "../data/bikesData";
 function Header() {
     const [openMenu, setOpenMenu] = useState(false);
     const [openSearch, setOpenSearch] = useState(false);
+    const [openAccountMenu, setOpenAccountMenu] = useState(false);
     const [searchTerm, setSearchTerm] = useState("");
     const [cartCount, setCartCount] = useState(() => {
         const savedCart = JSON.parse(localStorage.getItem("bikeTrendCart") || "[]");
@@ -13,6 +14,7 @@ function Header() {
     const { pathname } = useLocation();
     const navigate = useNavigate();
     const searchInputRef = useRef(null);
+    const accountMenuRef = useRef(null);
     const searchResults = searchTerm.trim()
         ? productsData.filter((product) => {
             const keyword = searchTerm.trim().toLowerCase();
@@ -37,6 +39,30 @@ function Header() {
     }, [openSearch]);
 
     useEffect(() => {
+        if (!openAccountMenu) {
+            return undefined;
+        }
+
+        const handlePointerDown = (event) => {
+            if (!accountMenuRef.current?.contains(event.target)) {
+                setOpenAccountMenu(false);
+            }
+        };
+        const handleKeyDown = (event) => {
+            if (event.key === "Escape") {
+                setOpenAccountMenu(false);
+            }
+        };
+
+        document.addEventListener("pointerdown", handlePointerDown);
+        document.addEventListener("keydown", handleKeyDown);
+        return () => {
+            document.removeEventListener("pointerdown", handlePointerDown);
+            document.removeEventListener("keydown", handleKeyDown);
+        };
+    }, [openAccountMenu]);
+
+    useEffect(() => {
         const syncCartCount = () => {
             const savedCart = JSON.parse(localStorage.getItem("bikeTrendCart") || "[]");
             setCartCount(savedCart.reduce((total, item) => total + item.quantity, 0));
@@ -52,10 +78,6 @@ function Header() {
     const handleHomeClick = () => {
         setOpenMenu(false);
         window.scrollTo({ top: 0, behavior: "smooth" });
-    };
-
-    const handleActionClick = (tenChucNang) => {
-        alert("Tính năng " + tenChucNang + " đang được cập nhật");
     };
 
     const handleSearchSubmit = (event) => {
@@ -124,12 +146,64 @@ function Header() {
                             </svg>
                             <span className="bag-count">{cartCount}</span>
                         </Link>
-                        <Link className="avatar-link" to="/login" aria-label="Đăng nhập">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <circle cx="12" cy="8" r="3.5" />
-                                <path d="M5 20c.7-3.1 3.2-5 7-5s6.3 1.9 7 5" />
-                            </svg>
-                        </Link>
+                        <div className="account-menu-wrap" ref={accountMenuRef}>
+                            <button
+                                className="avatar-link"
+                                type="button"
+                                aria-label="Tài khoản"
+                                aria-expanded={openAccountMenu}
+                                aria-haspopup="menu"
+                                onClick={() => setOpenAccountMenu(!openAccountMenu)}
+                            >
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle cx="12" cy="8" r="3.5" />
+                                    <path d="M5 20c.7-3.1 3.2-5 7-5s6.3 1.9 7 5" />
+                                </svg>
+                            </button>
+                            {openAccountMenu && (
+                                <div className="account-popover" role="menu" aria-label="Menu tài khoản">
+                                    <div className="account-popover-profile">
+                                        <span className="account-popover-avatar" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24">
+                                                <circle cx="12" cy="8" r="3.5" />
+                                                <path d="M5 20c.7-3.1 3.2-5 7-5s6.3 1.9 7 5" />
+                                            </svg>
+                                        </span>
+                                        <span>
+                                            <small>Tài khoản</small>
+                                            <strong>Lâm Gia Bảo</strong>
+                                        </span>
+                                    </div>
+                                    <Link role="menuitem" to="/account" className="account-popover-link" onClick={() => setOpenAccountMenu(false)}>
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <circle cx="12" cy="8" r="3.5" />
+                                            <path d="M5 20c.7-3.1 3.2-5 7-5s6.3 1.9 7 5" />
+                                        </svg>
+                                        Thông tin tài khoản
+                                    </Link>
+                                    <Link role="menuitem" to="/account/orders" className="account-popover-link" onClick={() => setOpenAccountMenu(false)}>
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M6 3.5h8l4 4V21H6z" />
+                                            <path d="M14 3.5V8h4M9 12h6M9 16h6" />
+                                        </svg>
+                                        Quản lý đơn hàng
+                                    </Link>
+                                    <Link role="menuitem" to="/account/password" className="account-popover-link" onClick={() => setOpenAccountMenu(false)}>
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <rect x="5" y="10" width="14" height="11" rx="1" />
+                                            <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+                                        </svg>
+                                        Thay đổi mật khẩu
+                                    </Link>
+                                    <Link role="menuitem" to="/login" className="account-popover-link account-logout" onClick={() => setOpenAccountMenu(false)}>
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M12 3v9M7 5.8a8 8 0 1 0 10 0" />
+                                        </svg>
+                                        Đăng xuất
+                                    </Link>
+                                </div>
+                            )}
+                        </div>
                         <button
                             className="menu-button"
                             aria-label="Mở menu"
