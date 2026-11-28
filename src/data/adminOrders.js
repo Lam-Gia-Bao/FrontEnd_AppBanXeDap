@@ -1,0 +1,58 @@
+export const adminOrdersData = [
+    {
+        id: "BT91402",
+        customer: {
+            name: "Nguyễn Minh Anh",
+            phone: "090 123 4567",
+            email: "minh.anh@example.com",
+            address: "28 Nguyễn Huệ, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh",
+        },
+        date: "28/11/2026",
+        status: "Đang xử lý",
+        tone: "processing",
+        paymentMethod: "Thanh toán khi nhận hàng",
+        items: [{ productId: 2, quantity: 1 }],
+    },
+    {
+        id: "BT91401",
+        customer: {
+            name: "Trần Quốc Huy",
+            phone: "091 234 5678",
+            email: "quoc.huy@example.com",
+            address: "15 Trần Phú, Phường Hải Châu 1, Quận Hải Châu, Đà Nẵng",
+        },
+        date: "28/11/2026",
+        status: "Đã giao",
+        tone: "complete",
+        paymentMethod: "Thanh toán khi nhận hàng",
+        items: [{ productId: 1, quantity: 1 }],
+    },
+    {
+        id: "BT91400",
+        customer: {
+            name: "Lê Thu Hà",
+            phone: "093 345 6789",
+            email: "thu.ha@example.com",
+            address: "72 Cầu Giấy, Phường Quan Hoa, Quận Cầu Giấy, Hà Nội",
+        },
+        date: "27/11/2026",
+        status: "Chờ xác nhận",
+        tone: "pending",
+        paymentMethod: "Thanh toán khi nhận hàng",
+        items: [{ productId: 5, quantity: 1 }],
+    },
+    {
+        id: "BT91399",
+        customer: {
+            name: "Phạm Gia Bảo",
+            phone: "098 456 7890",
+            email: "gia.bao@example.com",
+            address: "103 Lê Lợi, Phường Bến Thành, Quận 1, TP. Hồ Chí Minh",
+        },
+        date: "27/11/2026",
+        status: "Đang xử lý",
+        tone: "processing",
+        paymentMethod: "Thanh toán khi nhận hàng",
+        items: [{ productId: 10, quantity: 1 }],
+    },
+];
