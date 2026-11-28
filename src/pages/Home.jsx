@@ -118,7 +118,7 @@ function Home() {
                             <Link key={cat.id} className="category" to={`/shop?category=${encodeURIComponent(cat.name)}`}>
                                 <img src={cat.image} alt={cat.name} />
                                 <div>
-                                    <h3>{cat.name} ({countProducts(cat.name)})</h3>
+                                    <h3>{cat.name}</h3>
                                     <small>{countProducts(cat.name)} sản phẩm</small>
                                 </div>
                             </Link>

@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
-import { productsData, categoriesData } from "../data/bikesData";
+import { productsData, categoriesData, countProducts } from "../data/bikesData";
 import { Link, useSearchParams } from "react-router-dom";
 
 function Shop() {
@@ -124,7 +124,7 @@ function Shop() {
                         onClick={() => handleCategorySelect(cat.name)}
                         className={`shop-category-btn ${selectedCategory === cat.name ? "active" : ""}`}
                     >
-                        {cat.name}
+                        {cat.name} ({countProducts(cat.name)})
                     </button>
                 ))}
             </div>
