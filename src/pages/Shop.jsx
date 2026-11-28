@@ -54,7 +54,10 @@ function Shop() {
 
     const filteredProducts = useMemo(() => {
         const list = productsData.filter(product => {
-            const matchName = product.name.toLowerCase().includes(searchTerm.toLowerCase());
+            const keyword = searchTerm.toLowerCase();
+            const matchName = product.name.toLowerCase().includes(keyword)
+                || product.category.toLowerCase().includes(keyword)
+                || product.desc.toLowerCase().includes(keyword);;
             const matchCategory = selectedCategory === "Tất cả" || product.category === selectedCategory;
             let matchPrice = true;
             if (priceFilter === "under-10") matchPrice = product.price < 10000000;
