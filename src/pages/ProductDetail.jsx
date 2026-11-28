@@ -2,16 +2,16 @@ import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { productsData } from "../data/bikesData";
 
-const productGallery = [
-    "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=1200&q=85",
-    "https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=1200&q=85",
-    "https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=1200&q=85",
-];
-
 function ProductDetail() {
     const { id } = useParams();
     const navigate = useNavigate();
     const product = productsData.find((item) => item.id === Number(id)) || productsData[0];
+    const gallery = [product.image];
+    for (let i = 0; i < productsData.length; i++) {
+        if (productsData[i].category === product.category && productsData[i].id !== product.id) {
+            gallery.push(productsData[i].image);
+        }
+    }
     const [activeImage, setActiveImage] = useState(0);
     const [quantity, setQuantity] = useState(1);
     const [activeTab, setActiveTab] = useState("description");
@@ -68,12 +68,12 @@ function ProductDetail() {
                     <div className="product-gallery">
                         <div className="product-main-image">
                             <span className="detail-badge">{product.badge || "NỔI BẬT"}</span>
-                            <img src={productGallery[activeImage]} alt={product.name} />
+                            <img src={gallery[activeImage]} alt={product.name} />
                         </div>
                         <div className="product-thumbnails">
-                            {productGallery.map((image, index) => (
+                            {gallery.map((image, index) => (
                                 <button
-                                    key={image}
+                                    key={index}
                                     className={activeImage === index ? "active" : ""}
                                     type="button"
                                     onClick={() => setActiveImage(index)}
