@@ -29,19 +29,19 @@ export const productsData = [
     { id: 9, name: "BikeTrend Long Road", category: "Xe touring", desc: "Lốp 700x40C · Đi đường dài", price: 14600000, priceFormatted: "14.600.000đ", badge: "", image: "/images/products/touring-3.jpg" },
 
     // xe thanh pho (hybrid / city)
-    { id: 10, name: "BikeTrend Urban One", category: "Xe thành phố", desc: "Tay lái ngang · Khung nhôm gọn nhẹ", price: 6490000, priceFormatted: "6.490.000đ", badge: "BÁN CHẠY", image: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=800&q=85" },
-    { id: 11, name: "BikeTrend City Flex", category: "Xe thành phố", desc: "Giỏ trước tiện lợi · Phuộc nhún nhẹ", price: 5890000, priceFormatted: "5.890.000đ", badge: "", image: "https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=800&q=85" },
-    { id: 12, name: "BikeTrend Metro Lite", category: "Xe thành phố", desc: "Nặng 11kg · Phù hợp đi làm hằng ngày", price: 7450000, priceFormatted: "7.450.000đ", badge: "MỚI", image: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=800&q=85" },
+    { id: 10, name: "BikeTrend Urban One", category: "Xe thành phố", desc: "Tay lái ngang · Khung nhôm gọn nhẹ", price: 6490000, priceFormatted: "6.490.000đ", badge: "BÁN CHẠY", image: "/images/products/thanh-pho-1.jpg" },
+    { id: 11, name: "BikeTrend City Flex", category: "Xe thành phố", desc: "Giỏ trước tiện lợi · Phuộc nhún nhẹ", price: 5890000, priceFormatted: "5.890.000đ", badge: "", image: "/images/products/thanh-pho-2.jpg" },
+    { id: 12, name: "BikeTrend Metro Lite", category: "Xe thành phố", desc: "Nặng 11kg · Phù hợp đi làm hằng ngày", price: 7450000, priceFormatted: "7.450.000đ", badge: "MỚI", image: "/images/products/thanh-pho-3.jpg" },
 
     // xe fixed gear
-    { id: 13, name: "BikeTrend Fixie Street", category: "Xe fixed gear", desc: "Không líp tự do · Vành cao 40mm", price: 4290000, priceFormatted: "4.290.000đ", badge: "", image: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=800&q=85" },
-    { id: 14, name: "BikeTrend Fixie Color", category: "Xe fixed gear", desc: "Khung thép · Nhiều màu nổi bật", price: 3890000, priceFormatted: "3.890.000đ", badge: "NỔI BẬT", image: "https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=800&q=85" },
-    { id: 15, name: "BikeTrend Track Pro", category: "Xe fixed gear", desc: "Khung nhôm · Kiểu dáng xe đua lòng chảo", price: 6750000, priceFormatted: "6.750.000đ", badge: "", image: "https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=800&q=85" },
+    { id: 13, name: "BikeTrend Fixie Street", category: "Xe fixed gear", desc: "Không líp tự do · Vành cao 40mm", price: 4290000, priceFormatted: "4.290.000đ", badge: "", image: "/images/products/fixed-1.jpg" },
+    { id: 14, name: "BikeTrend Fixie Color", category: "Xe fixed gear", desc: "Khung thép · Nhiều màu nổi bật", price: 3890000, priceFormatted: "3.890.000đ", badge: "NỔI BẬT", image: "/images/products/fixed-2.jpg" },
+    { id: 15, name: "BikeTrend Track Pro", category: "Xe fixed gear", desc: "Khung nhôm · Kiểu dáng xe đua lòng chảo", price: 6750000, priceFormatted: "6.750.000đ", badge: "", image: "/images/products/fixed-3.jpg" },
 
     // xe dap gap
-    { id: 16, name: "BikeTrend Fold 16", category: "Xe đạp gấp", desc: "Bánh 16 inch · Gấp gọn trong 15 giây", price: 5900000, priceFormatted: "5.900.000đ", badge: "", image: "https://images.unsplash.com/photo-1505705694340-019e1e4e6f4a?auto=format&fit=crop&w=800&q=85" },
-    { id: 17, name: "BikeTrend Fold 20", category: "Xe đạp gấp", desc: "Bánh 20 inch · 7 tốc độ", price: 7200000, priceFormatted: "7.200.000đ", badge: "BÁN CHẠY", image: "https://images.unsplash.com/photo-1505705694340-019e1e4e6f4a?auto=format&fit=crop&w=800&q=85" },
-    { id: 18, name: "BikeTrend Fold Light", category: "Xe đạp gấp", desc: "Khung nhôm · Nặng chỉ 10kg", price: 9800000, priceFormatted: "9.800.000đ", badge: "MỚI", image: "https://images.unsplash.com/photo-1505705694340-019e1e4e6f4a?auto=format&fit=crop&w=800&q=85" },
+    { id: 16, name: "BikeTrend Fold 16", category: "Xe đạp gấp", desc: "Bánh 16 inch · Gấp gọn trong 15 giây", price: 5900000, priceFormatted: "5.900.000đ", badge: "", image: "/images/products/gap-1.jpg" },
+    { id: 17, name: "BikeTrend Fold 20", category: "Xe đạp gấp", desc: "Bánh 20 inch · 7 tốc độ", price: 7200000, priceFormatted: "7.200.000đ", badge: "BÁN CHẠY", image: "/images/products/gap-2.jpg" },
+    { id: 18, name: "BikeTrend Fold Light", category: "Xe đạp gấp", desc: "Khung nhôm · Nặng chỉ 10kg", price: 9800000, priceFormatted: "9.800.000đ", badge: "MỚI", image: "/images/products/gap-3.jpg" },
 
     // xe bmx
     { id: 19, name: "BikeTrend BMX Street", category: "Xe BMX", desc: "Bánh 20 inch · Có pegs đứng biểu diễn", price: 4590000, priceFormatted: "4.590.000đ", badge: "", image: "https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=800&q=85" },
