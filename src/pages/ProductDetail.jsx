@@ -138,7 +138,7 @@ function ProductDetail() {
                         <Link className="text-link" to="/shop">Xem tất cả</Link>
                     </div>
                     <div className="product-grid">
-                        {productsData.filter((item) => item.id !== product.id).slice(0, 3).map((item) => (
+                        {productsData.filter((item) => item.id !== product.id && item.category === product.category).slice(0, 3).map((item) => (
                             <Link to={`/product/${item.id}`} className="product-card" key={item.id}>
                                 <div className="product-photo">
                                     {item.badge && <span className="badge">{item.badge}</span>}
