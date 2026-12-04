@@ -163,3 +163,15 @@ export function countProducts(categoryName) {
     }
     return count;
 }
+
+export const specsData = {
+    "Xe địa hình": { frame: "Hợp kim nhôm 6061", drive: "Shimano 21 - 27 tốc độ", brake: "Phanh đĩa cơ / đĩa dầu", wheel: "27.5 - 29 inch, lốp gai", intro: "Khung chắc chắn, lốp gai bám đường và phuộc giảm xóc giúp bạn tự tin chinh phục đường đồi núi, sỏi đá." },
+    "Xe đua": { frame: "Nhôm / carbon siêu nhẹ", drive: "Shimano 16 - 22 tốc độ", brake: "Phanh vành hoặc phanh đĩa", wheel: "700C, lốp 25 - 28mm", intro: "Trọng lượng nhẹ, ghi đông cong và lốp mỏng giúp xe đạt tốc độ cao trên đường nhựa bằng phẳng." },
+    "Xe touring": { frame: "Thép Cr-Mo bền bỉ", drive: "Shimano 24 - 27 tốc độ", brake: "Phanh đĩa cơ", wheel: "700C, lốp 35 - 40mm", intro: "Khung dài vững chãi, có baga chở hành lý, phù hợp cho những chuyến đi xa nhiều ngày." },
+    "Xe thành phố": { frame: "Hợp kim nhôm", drive: "Shimano 7 - 8 tốc độ", brake: "Phanh vành V-brake", wheel: "700C", intro: "Dáng ngồi thẳng lưng thoải mái, gọn nhẹ, thích hợp đi làm, đi học trong nội đô." },
+    "Xe fixed gear": { frame: "Thép / hợp kim nhôm", drive: "1 tốc độ, không líp tự do", brake: "Phanh vành trước", wheel: "700C, vành cao", intro: "Thiết kế tối giản, đạp tiến thì tiến, đạp lùi thì lùi, mang đậm phong cách đường phố." },
+    "Xe đạp gấp": { frame: "Nhôm có khớp gấp", drive: "Shimano 6 - 7 tốc độ", brake: "Phanh vành V-brake", wheel: "16 - 20 inch", intro: "Gấp gọn trong vài giây, dễ cất trong nhà hoặc mang lên xe buýt, tàu điện." },
+    "Xe BMX": { frame: "Thép chịu lực cao", drive: "1 tốc độ", brake: "Phanh U-brake sau", wheel: "18 - 20 inch", intro: "Khung nhỏ gọn, chắc chắn, chuyên dùng cho các động tác nhào lộn và biểu diễn." },
+    "Xe đạp điện": { frame: "Hợp kim nhôm", drive: "Động cơ trợ lực 250 - 500W", brake: "Phanh đĩa cơ", wheel: "20 - 26 inch", intro: "Động cơ trợ lực giúp bạn đi xa và lên dốc nhẹ nhàng hơn mà không tốn nhiều sức." },
+    "Xe phổ thông": { frame: "Thép sơn tĩnh điện", drive: "1 tốc độ", brake: "Phanh vành", wheel: "20 - 26 inch", intro: "Cấu tạo đơn giản, bền bỉ, giá hợp lý, phục vụ nhu cầu đi học, đi chợ hằng ngày." }
+};
