@@ -10,6 +10,11 @@ function Compare() {
 
     const compareProducts = productsData.filter(product => compareIds.includes(product.id));
 
+    const emptySlots = [];
+    for (let i = compareProducts.length; i < 3; i++) {
+        emptySlots.push(i);
+    }
+
     const removeFromCompare = (productId) => {
         const updatedList = compareIds.filter(id => id !== productId);
         setCompareIds(updatedList);
@@ -55,9 +60,19 @@ function Compare() {
                                 <td key={product.id}>
                                     <img src={product.image} alt={product.name} />
                                     <Link to={`/product/${product.id}`}><strong>{product.name}</strong></Link>
+                                    <Link to={`/product/${product.id}`} className="compare-detail-link">Xem chi tiết →</Link>
                                     <button type="button" className="compare-remove" onClick={() => removeFromCompare(product.id)}>
                                         Bỏ so sánh
                                     </button>
+                                </td>
+                            ))}
+
+                            {emptySlots.map(slot => (
+                                <td key={"empty-" + slot} rowSpan={8} className="compare-empty-cell">
+                                    <Link to="/shop" className="compare-add">
+                                        <span>+</span>
+                                        Thêm sản phẩm
+                                    </Link>
                                 </td>
                             ))}
                         </tr>
