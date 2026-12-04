@@ -3,12 +3,23 @@ import { Link } from "react-router-dom";
 import { productsData, specsData } from "../data/bikesData";
 
 function Compare() {
-    const [compareIds] = useState(() => {
+    const [compareIds, setCompareIds] = useState(() => {
         const saved = localStorage.getItem("compareBikes");
         return saved ? JSON.parse(saved) : [];
     });
 
     const compareProducts = productsData.filter(product => compareIds.includes(product.id));
+
+    const removeFromCompare = (productId) => {
+        const updatedList = compareIds.filter(id => id !== productId);
+        setCompareIds(updatedList);
+        localStorage.setItem("compareBikes", JSON.stringify(updatedList));
+    };
+
+    const clearCompare = () => {
+        setCompareIds([]);
+        localStorage.removeItem("compareBikes");
+    };
 
     const getSpec = (product, key) => {
         const specs = specsData[product.category];
@@ -22,6 +33,11 @@ function Compare() {
                     <div className="eyebrow">Chọn xe dễ hơn</div>
                     <h2>So sánh sản phẩm ({compareProducts.length}/3)</h2>
                 </div>
+                {compareProducts.length > 0 && (
+                    <button type="button" className="wishlist-clear-btn" onClick={clearCompare}>
+                        Xóa tất cả
+                    </button>
+                )}
             </div>
 
             {compareProducts.length === 0 ? (
@@ -39,6 +55,9 @@ function Compare() {
                                 <td key={product.id}>
                                     <img src={product.image} alt={product.name} />
                                     <Link to={`/product/${product.id}`}><strong>{product.name}</strong></Link>
+                                    <button type="button" className="compare-remove" onClick={() => removeFromCompare(product.id)}>
+                                        Bỏ so sánh
+                                    </button>
                                 </td>
                             ))}
                         </tr>
