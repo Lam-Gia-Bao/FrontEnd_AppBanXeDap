@@ -72,6 +72,9 @@ function Shop() {
         if (sortBy === "price-desc") {
             return [...list].sort((a, b) => b.price - a.price);
         }
+        if (sortBy === "name-asc") {
+            return [...list].sort((a, b) => a.name.localeCompare(b.name));
+        }
         return list;
     }, [searchTerm, selectedCategory, sortBy, priceFilter]);
 
@@ -115,6 +118,7 @@ function Shop() {
                         <option value="default">Mặc định</option>
                         <option value="price-asc">Giá: Thấp đến cao</option>
                         <option value="price-desc">Giá: Cao đến thấp</option>
+                        <option value="name-asc">Tên: A - Z</option>
                     </select>
                 </div>
             </div>
