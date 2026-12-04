@@ -21,6 +21,11 @@ function Shop() {
         return saved ? JSON.parse(saved) : [];
     });
 
+    const [compareIds, setCompareIds] = useState(() => {
+        const saved = localStorage.getItem("compareBikes");
+        return saved ? JSON.parse(saved) : [];
+    });
+
     useEffect(() => {
         const categoryFromUrl = searchParams.get("category");
         if (categoryFromUrl) {
@@ -52,12 +57,28 @@ function Shop() {
         localStorage.setItem("wishlistBikes", JSON.stringify(updatedList));
     };
 
+    const handleCompareClick = (e, productId) => {
+        e.preventDefault();
+        let updatedList;
+        if (compareIds.includes(productId)) {
+            updatedList = compareIds.filter(id => id !== productId);
+        } else {
+            if (compareIds.length >= 3) {
+                alert("Chỉ được so sánh tối đa 3 sản phẩm");
+                return;
+            }
+            updatedList = [...compareIds, productId];
+        }
+        setCompareIds(updatedList);
+        localStorage.setItem("compareBikes", JSON.stringify(updatedList));
+    };
+
     const filteredProducts = useMemo(() => {
         const list = productsData.filter(product => {
             const keyword = searchTerm.toLowerCase();
             const matchName = product.name.toLowerCase().includes(keyword)
                 || product.category.toLowerCase().includes(keyword)
-                || product.desc.toLowerCase().includes(keyword);;
+                || product.desc.toLowerCase().includes(keyword);
             const matchCategory = selectedCategory === "Tất cả" || product.category === selectedCategory;
             let matchPrice = true;
             if (priceFilter === "under-10") matchPrice = product.price < 10000000;
@@ -71,6 +92,9 @@ function Shop() {
         }
         if (sortBy === "price-desc") {
             return [...list].sort((a, b) => b.price - a.price);
+        }
+        if (sortBy === "name-asc") {
+            return [...list].sort((a, b) => a.name.localeCompare(b.name));
         }
         return list;
     }, [searchTerm, selectedCategory, sortBy, priceFilter]);
@@ -115,6 +139,7 @@ function Shop() {
                         <option value="default">Mặc định</option>
                         <option value="price-asc">Giá: Thấp đến cao</option>
                         <option value="price-desc">Giá: Cao đến thấp</option>
+                        <option value="name-asc">Tên: A - Z</option>
                     </select>
                 </div>
             </div>
@@ -132,10 +157,20 @@ function Shop() {
                 ))}
             </div>
 
+            {compareIds.length > 0 && (
+                <div className="compare-bar">
+                    <span>Đã chọn {compareIds.length}/3 sản phẩm để so sánh</span>
+                    <Link to="/compare" className="text-link">Xem so sánh</Link>
+                </div>
+            )}
 
             {filteredProducts.length === 0 ? (
                 <div className="shop-empty">
-                    <p>Không tìm thấy sản phẩm phù hợp với từ khóa "{searchTerm}"</p>
+                    <p>
+                        {searchTerm
+                            ? `Không tìm thấy sản phẩm phù hợp với từ khóa "${searchTerm}"`
+                            : "Không có sản phẩm nào phù hợp với bộ lọc đã chọn"}
+                    </p>
                 </div>
             ) : (
                 <>
@@ -158,6 +193,13 @@ function Shop() {
                                     <h3>{product.name}</h3>
                                     <p>{product.desc}</p>
                                     <strong className="price">{product.priceFormatted}</strong>
+                                    <button
+                                        type="button"
+                                        className={`compare-btn ${compareIds.includes(product.id) ? "active" : ""}`}
+                                        onClick={(e) => handleCompareClick(e, product.id)}
+                                    >
+                                        {compareIds.includes(product.id) ? "✓ Đang so sánh" : "+ So sánh"}
+                                    </button>
                                 </div>
                             </Link>
                         ))}

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { productsData } from "../data/bikesData";
+import ProductReviews from "../components/ProductReviews.jsx";
 
 function ProductDetail() {
     const { id } = useParams();
@@ -88,7 +89,7 @@ function ProductDetail() {
                     <div className="product-detail-info">
                         <p className="detail-category">{product.category}</p>
                         <h1>{product.name}</h1>
-                        <div className="detail-rating"><span>★★★★★</span> <u>12 đánh giá</u></div>
+                        <div className="detail-rating"><span>★★★★★</span> <u onClick={() => setActiveTab("reviews")} style={{ cursor: "pointer" }}>Xem đánh giá</u></div>
                         <div className="detail-price">{product.priceFormatted}</div>
                         <p className="detail-intro">
                             Thiết kế thanh lịch, vận hành êm ái và bền bỉ cho mọi hành trình trong thành phố.
@@ -128,12 +129,10 @@ function ProductDetail() {
                     <div className="detail-tabs">
                         <button className={activeTab === "description" ? "active" : ""} type="button" onClick={() => setActiveTab("description")}>Mô tả sản phẩm</button>
                         <button className={activeTab === "specification" ? "active" : ""} type="button" onClick={() => setActiveTab("specification")}>Thông số kỹ thuật</button>
-                        <button className={activeTab === "reviews" ? "active" : ""} type="button" onClick={() => setActiveTab("reviews")}>Đánh giá (12)</button>
+                        <button className={activeTab === "reviews" ? "active" : ""} type="button" onClick={() => setActiveTab("reviews")}>Đánh giá</button>
                     </div>
                     {activeTab === "reviews" ? (
-                        <div className="detail-reviews">
-                            <strong>4.9/5</strong><span className="detail-stars">★★★★★</span><p>Dựa trên 12 đánh giá từ khách hàng.</p>
-                        </div>
+                        <ProductReviews key={product.id} productId={product.id} />
                     ) : activeTab === "specification" ? (
                         <div className="specification-grid">
                             <span>Khung xe</span><strong>Hợp kim nhôm</strong>

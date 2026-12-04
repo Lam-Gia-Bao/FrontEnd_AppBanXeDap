@@ -25,6 +25,7 @@ import AdminOrders from "./pages/AdminOrders.jsx";
 import AdminProducts from "./pages/AdminProducts.jsx";
 import AdminReports from "./pages/AdminReports.jsx";
 import AdminProductManagement from "./pages/AdminProductManagement.jsx";
+import Compare from "./pages/Compare.jsx";
 
 function AppLayout() {
   const { pathname } = useLocation();
@@ -45,6 +46,7 @@ function AppLayout() {
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/checkout/success" element={<OrderSuccess />} />
         <Route path="/wishlist" element={<Wishlist />} />
+        <Route path="/compare" element={<Compare />} />
         <Route path="/journal" element={<Journal />} />
         <Route path="/journal/:id" element={<JournalDetail />} />
         <Route path="/shipping-policy" element={<ShippingPolicy />} />
