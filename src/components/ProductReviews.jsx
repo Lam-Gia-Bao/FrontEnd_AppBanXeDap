@@ -2,10 +2,36 @@ import { useState } from "react";
 
 function ProductReviews({ productId }) {
     const storageKey = "bikeReviews_" + productId;
-    const [reviews] = useState(() => {
+    const [reviews, setReviews] = useState(() => {
         const saved = localStorage.getItem(storageKey);
         return saved ? JSON.parse(saved) : [];
     });
+
+    const [name, setName] = useState("");
+    const [rating, setRating] = useState(5);
+    const [comment, setComment] = useState("");
+    const [error, setError] = useState("");
+
+    const handleSubmit = (event) => {
+        event.preventDefault();
+        if (name.trim() === "" || comment.trim() === "") {
+            setError("Vui lòng nhập tên và nội dung đánh giá");
+            return;
+        }
+        const newReview = {
+            name: name.trim(),
+            rating: rating,
+            comment: comment.trim(),
+            date: new Date().toLocaleDateString("vi-VN"),
+        };
+        const updatedReviews = [newReview, ...reviews];
+        setReviews(updatedReviews);
+        localStorage.setItem(storageKey, JSON.stringify(updatedReviews));
+        setName("");
+        setRating(5);
+        setComment("");
+        setError("");
+    };
 
     let total = 0;
     for (let i = 0; i < reviews.length; i++) {
@@ -38,6 +64,21 @@ function ProductReviews({ productId }) {
                     ))}
                 </div>
             )}
+
+            <form className="review-form" onSubmit={handleSubmit}>
+                <h3>Viết đánh giá của bạn</h3>
+                <input type="text" placeholder="Tên của bạn" value={name} onChange={(e) => setName(e.target.value)} />
+                <div className="review-stars-select">
+                    {[1, 2, 3, 4, 5].map(star => (
+                        <button type="button" key={star} className={star <= rating ? "active" : ""} onClick={() => setRating(star)}>
+                            ★
+                        </button>
+                    ))}
+                </div>
+                <textarea rows="3" placeholder="Chia sẻ cảm nhận của bạn về sản phẩm" value={comment} onChange={(e) => setComment(e.target.value)} />
+                {error && <p className="review-error">{error}</p>}
+                <button type="submit" className="button">Gửi đánh giá</button>
+            </form>
         </div>
     );
 }
