@@ -57,7 +57,7 @@ function Shop() {
             const keyword = searchTerm.toLowerCase();
             const matchName = product.name.toLowerCase().includes(keyword)
                 || product.category.toLowerCase().includes(keyword)
-                || product.desc.toLowerCase().includes(keyword);;
+                || product.desc.toLowerCase().includes(keyword);
             const matchCategory = selectedCategory === "Tất cả" || product.category === selectedCategory;
             let matchPrice = true;
             if (priceFilter === "under-10") matchPrice = product.price < 10000000;
@@ -135,7 +135,11 @@ function Shop() {
 
             {filteredProducts.length === 0 ? (
                 <div className="shop-empty">
-                    <p>Không tìm thấy sản phẩm phù hợp với từ khóa "{searchTerm}"</p>
+                    <p>
+                        {searchTerm
+                            ? `Không tìm thấy sản phẩm phù hợp với từ khóa "${searchTerm}"`
+                            : "Không có sản phẩm nào phù hợp với bộ lọc đã chọn"}
+                    </p>
                 </div>
             ) : (
                 <>
