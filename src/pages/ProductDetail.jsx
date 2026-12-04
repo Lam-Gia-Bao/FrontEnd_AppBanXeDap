@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { productsData } from "../data/bikesData";
+import ProductReviews from "../components/ProductReviews.jsx";
 
 function ProductDetail() {
     const { id } = useParams();
@@ -131,9 +132,7 @@ function ProductDetail() {
                         <button className={activeTab === "reviews" ? "active" : ""} type="button" onClick={() => setActiveTab("reviews")}>Đánh giá (12)</button>
                     </div>
                     {activeTab === "reviews" ? (
-                        <div className="detail-reviews">
-                            <strong>4.9/5</strong><span className="detail-stars">★★★★★</span><p>Dựa trên 12 đánh giá từ khách hàng.</p>
-                        </div>
+                        <ProductReviews key={product.id} productId={product.id} />
                     ) : activeTab === "specification" ? (
                         <div className="specification-grid">
                             <span>Khung xe</span><strong>Hợp kim nhôm</strong>
