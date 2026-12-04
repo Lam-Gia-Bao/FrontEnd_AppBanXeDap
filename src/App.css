@@ -4011,17 +4011,37 @@ header {
   background: var(--white);
 }
 
+.compare-table td a strong {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.compare-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
 .compare-detail-link {
-  display: inline-block;
-  margin-top: 8px;
-  padding: 6px 12px;
-  border-radius: 8px;
-  color: var(--white);
-  background: var(--green);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1px solid var(--green);
+  border-radius: 999px;
+  color: var(--green);
   font-size: 12px;
   font-weight: 700;
+  transition: background .2s, color .2s;
 }
 
 .compare-detail-link:hover {
-  background: var(--green-dark);
+  color: var(--white);
+  background: var(--green);
+}
+
+.compare-actions .compare-remove {
+  margin-top: 0;
 }

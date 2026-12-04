@@ -60,10 +60,12 @@ function Compare() {
                                 <td key={product.id}>
                                     <img src={product.image} alt={product.name} />
                                     <Link to={`/product/${product.id}`}><strong>{product.name}</strong></Link>
-                                    <Link to={`/product/${product.id}`} className="compare-detail-link">Xem chi tiết →</Link>
-                                    <button type="button" className="compare-remove" onClick={() => removeFromCompare(product.id)}>
-                                        Bỏ so sánh
-                                    </button>
+                                    <div className="compare-actions">
+                                        <Link to={`/product/${product.id}`} className="compare-detail-link">Xem chi tiết →</Link>
+                                        <button type="button" className="compare-remove" onClick={() => removeFromCompare(product.id)}>
+                                            Bỏ so sánh
+                                        </button>
+                                </div>
                                 </td>
                             ))}
 
