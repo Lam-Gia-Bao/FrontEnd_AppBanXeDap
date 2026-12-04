@@ -1,0 +1,81 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { productsData, specsData } from "../data/bikesData";
+
+function Compare() {
+    const [compareIds] = useState(() => {
+        const saved = localStorage.getItem("compareBikes");
+        return saved ? JSON.parse(saved) : [];
+    });
+
+    const compareProducts = productsData.filter(product => compareIds.includes(product.id));
+
+    const getSpec = (product, key) => {
+        const specs = specsData[product.category];
+        return specs ? specs[key] : "—";
+    };
+
+    return (
+        <main className="container shop-page">
+            <div className="section-head">
+                <div>
+                    <div className="eyebrow">Chọn xe dễ hơn</div>
+                    <h2>So sánh sản phẩm ({compareProducts.length}/3)</h2>
+                </div>
+            </div>
+
+            {compareProducts.length === 0 ? (
+                <div className="shop-empty">
+                    <p>Bạn chưa chọn sản phẩm nào để so sánh. Hãy bấm "+ So sánh" ở trang cửa hàng.</p>
+                    <Link to="/shop" className="button">Đến cửa hàng <span>→</span></Link>
+                </div>
+            ) : (
+                <div className="compare-table-wrap">
+                    <table className="compare-table">
+                        <tbody>
+                        <tr>
+                            <th>Sản phẩm</th>
+                            {compareProducts.map(product => (
+                                <td key={product.id}>
+                                    <img src={product.image} alt={product.name} />
+                                    <Link to={`/product/${product.id}`}><strong>{product.name}</strong></Link>
+                                </td>
+                            ))}
+                        </tr>
+                        <tr>
+                            <th>Giá bán</th>
+                            {compareProducts.map(product => <td key={product.id} className="compare-price">{product.priceFormatted}</td>)}
+                        </tr>
+                        <tr>
+                            <th>Loại xe</th>
+                            {compareProducts.map(product => <td key={product.id}>{product.category}</td>)}
+                        </tr>
+                        <tr>
+                            <th>Đặc điểm</th>
+                            {compareProducts.map(product => <td key={product.id}>{product.desc}</td>)}
+                        </tr>
+                        <tr>
+                            <th>Khung xe</th>
+                            {compareProducts.map(product => <td key={product.id}>{getSpec(product, "frame")}</td>)}
+                        </tr>
+                        <tr>
+                            <th>Bộ truyền động</th>
+                            {compareProducts.map(product => <td key={product.id}>{getSpec(product, "drive")}</td>)}
+                        </tr>
+                        <tr>
+                            <th>Phanh</th>
+                            {compareProducts.map(product => <td key={product.id}>{getSpec(product, "brake")}</td>)}
+                        </tr>
+                        <tr>
+                            <th>Kích thước bánh</th>
+                            {compareProducts.map(product => <td key={product.id}>{getSpec(product, "wheel")}</td>)}
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            )}
+        </main>
+    );
+}
+
+export default Compare;
