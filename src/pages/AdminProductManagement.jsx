@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { categoriesData, productsData } from "../data/bikesData";
+import { categoriesData } from "../data/bikesData";
+import { adminCatalogStorageKey, loadAdminCatalogProducts } from "../data/adminCatalog";
 import { AdminSidebar } from "./AdminDashboard.jsx";
 
-const storageKey = "bikeTrendAdminCatalog";
 const emptyProduct = {
     name: "",
     category: categoriesData[1].name,
@@ -13,21 +13,8 @@ const emptyProduct = {
     image: "",
 };
 
-function loadProducts() {
-    const savedProducts = localStorage.getItem(storageKey);
-    if (!savedProducts) {
-        return productsData;
-    }
-
-    const parsedProducts = JSON.parse(savedProducts);
-    if (!Array.isArray(parsedProducts)) {
-        throw new Error("Dữ liệu sản phẩm trong trình duyệt không hợp lệ.");
-    }
-    return parsedProducts;
-}
-
 function AdminProductManagement() {
-    const [products, setProducts] = useState(loadProducts);
+    const [products, setProducts] = useState(loadAdminCatalogProducts);
     const [searchTerm, setSearchTerm] = useState("");
     const [selectedCategory, setSelectedCategory] = useState("Tất cả");
     const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -63,7 +50,7 @@ function AdminProductManagement() {
 
     const saveProducts = (updatedProducts, successMessage) => {
         try {
-            localStorage.setItem(storageKey, JSON.stringify(updatedProducts));
+            localStorage.setItem(adminCatalogStorageKey, JSON.stringify(updatedProducts));
         } catch {
             setNotice("Không thể lưu dữ liệu. Vui lòng kiểm tra dung lượng trình duyệt.");
             return false;
