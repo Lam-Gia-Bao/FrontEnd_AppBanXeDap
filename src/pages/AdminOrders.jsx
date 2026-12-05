@@ -78,7 +78,7 @@ function AdminOrders() {
 
             return sortConfig.direction === "asc" ? comparison : -comparison;
         })
-        : adminOrdersData;
+        : filteredOrders;
 
     function handleSort(columnKey) {
         setSortConfig((currentSort) => {

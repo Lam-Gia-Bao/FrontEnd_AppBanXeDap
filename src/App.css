@@ -3568,6 +3568,41 @@ header {
   padding-bottom: 12px;
 }
 
+.admin-inventory-table-wrap table {
+  min-width: 900px;
+}
+
+.admin-inventory-quantity {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.admin-inventory-quantity input {
+  width: 90px;
+  height: 36px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--ink);
+  background: var(--white);
+  font: 14px "Roboto", sans-serif;
+}
+
+.admin-inventory-quantity input:focus {
+  border-color: var(--green);
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(33, 79, 58, .08);
+}
+
+.admin-inventory-save {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
 .admin-catalog-product {
   display: flex;
   align-items: center;
