@@ -41,8 +41,8 @@ function checkBudget(price, budget) {
 }
 
 function Advisor() {
-    const [purpose, setPurpose] = useState("city");
-    const [budget, setBudget] = useState("5-10");
+    const [purpose, setPurpose] = useState("");
+    const [budget, setBudget] = useState("");
     const [height, setHeight] = useState("");
     const [error, setError] = useState("");
     const [result, setResult] = useState(null);
@@ -60,6 +60,11 @@ function Advisor() {
     const handleSubmit = (event) => {
         event.preventDefault();
         const h = Number(height);
+        if (purpose === "" || budget === "") {
+            setError("Vui lòng chọn mục đích sử dụng và ngân sách");
+            setResult(null);
+            return;
+        }
         if (!h || h < 130 || h > 210) {
             setError("Vui lòng nhập chiều cao hợp lệ từ 130cm đến 210cm");
             setResult(null);
