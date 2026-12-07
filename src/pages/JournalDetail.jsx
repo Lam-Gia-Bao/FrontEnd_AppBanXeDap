@@ -1,9 +1,13 @@
 import { Link, useParams } from "react-router-dom";
 import { journalData } from "../data/bikesData";
+import NotFound from "./NotFound.jsx";
 
 function JournalDetail() {
     const { id } = useParams();
-    const article = journalData.find(item => item.id === Number(id)) || journalData[0];
+    const article = journalData.find(item => item.id === Number(id));
+    if (!article) {
+        return <NotFound />;
+    }
     const relatedArticles = journalData.filter(item => item.id !== article.id).slice(0, 3);
 
     return (
