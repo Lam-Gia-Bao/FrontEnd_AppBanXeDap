@@ -1,10 +1,11 @@
 import { useState } from "react";
+import { reviewsData } from "../data/reviewsData";
 
 function ProductReviews({ productId }) {
     const storageKey = "bikeReviews_" + productId;
     const [reviews, setReviews] = useState(() => {
         const saved = localStorage.getItem(storageKey);
-        return saved ? JSON.parse(saved) : [];
+        return saved ? JSON.parse(saved) : (reviewsData[productId] || []);
     });
 
     const [name, setName] = useState("");
