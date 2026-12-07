@@ -4123,3 +4123,30 @@ header {
 .compare-actions .compare-remove {
   margin-top: 0;
 }
+
+.review-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.review-filter button {
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--white);
+  cursor: pointer;
+  font: 600 12px "Roboto", sans-serif;
+}
+
+.review-filter button:hover {
+  border-color: var(--green);
+}
+
+.review-filter button.active {
+  color: var(--white);
+  background: var(--green);
+  border-color: var(--green);
+}

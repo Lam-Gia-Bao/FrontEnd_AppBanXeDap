@@ -12,6 +12,7 @@ function ProductReviews({ productId }) {
     const [rating, setRating] = useState(5);
     const [comment, setComment] = useState("");
     const [error, setError] = useState("");
+    const [filterStar, setFilterStar] = useState(0);
 
     const handleSubmit = (event) => {
         event.preventDefault();
@@ -41,6 +42,10 @@ function ProductReviews({ productId }) {
     const average = reviews.length > 0 ? (total / reviews.length).toFixed(1) : 0;
     const roundStars = Math.round(average);
 
+    const filteredReviews = filterStar === 0
+        ? reviews
+        : reviews.filter(review => review.rating === filterStar);
+
     return (
         <div className="review-box">
             <div className="detail-reviews">
@@ -49,11 +54,22 @@ function ProductReviews({ productId }) {
                 <p>Dựa trên {reviews.length} đánh giá từ khách hàng.</p>
             </div>
 
+            <div className="review-filter">
+                <button type="button" className={filterStar === 0 ? "active" : ""} onClick={() => setFilterStar(0)}>
+                    Tất cả ({reviews.length})
+                </button>
+                {[5, 4, 3, 2, 1].map(star => (
+                    <button type="button" key={star} className={filterStar === star ? "active" : ""} onClick={() => setFilterStar(star)}>
+                        {star} ★ ({reviews.filter(review => review.rating === star).length})
+                    </button>
+                ))}
+            </div>
+
             {reviews.length === 0 ? (
-                <p className="review-empty">Chưa có đánh giá nào cho sản phẩm này.</p>
+                <p className="review-empty">{reviews.length === 0 ? "Chưa có đánh giá nào cho sản phẩm này." : "Không có đánh giá nào với số sao đã chọn!"}</p>
             ) : (
                 <div className="review-list">
-                    {reviews.map((review, index) => (
+                    {filteredReviews.map((review, index) => (
                         <article className="review-item" key={index}>
                             <div className="review-item-top">
                                 <strong>{review.name}</strong>
