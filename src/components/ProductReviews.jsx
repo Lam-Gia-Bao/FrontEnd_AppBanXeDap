@@ -65,7 +65,7 @@ function ProductReviews({ productId }) {
                 ))}
             </div>
 
-            {reviews.length === 0 ? (
+            {filteredReviews.length === 0 ? (
                 <p className="review-empty">{reviews.length === 0 ? "Chưa có đánh giá nào cho sản phẩm này." : "Không có đánh giá nào với số sao đã chọn!"}</p>
             ) : (
                 <div className="review-list">
