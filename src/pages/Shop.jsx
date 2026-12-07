@@ -1,6 +1,7 @@
 import { useState, useMemo, useEffect } from "react";
 import { productsData, categoriesData, countProducts } from "../data/bikesData";
 import { Link, useSearchParams } from "react-router-dom";
+import { getReviewSummary } from "../data/reviewsData";
 
 function Shop() {
     const [searchParams, setSearchParams] = useSearchParams();
@@ -192,6 +193,11 @@ function Shop() {
                                 <div className="product-info">
                                     <h3>{product.name}</h3>
                                     <p>{product.desc}</p>
+                                    {getReviewSummary(product.id).count > 0 && (
+                                        <span className="card-rating">
+                                            ★ {getReviewSummary(product.id).average} ({getReviewSummary(product.id).count} đánh giá)
+                                        </span>
+                                    )}
                                     <strong className="price">{product.priceFormatted}</strong>
                                     <button
                                         type="button"

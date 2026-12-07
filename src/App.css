@@ -4300,3 +4300,11 @@ header {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+.card-rating {
+  display: block;
+  margin: -6px 0 10px;
+  color: #e2a91e;
+  font-size: 12px;
+  font-weight: 700;
+}

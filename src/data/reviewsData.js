@@ -36,3 +36,16 @@ export const reviewsData = {
         { name: "Minh Khoa", rating: 2, comment: "Size M hơi rộng so với đầu mình, nên chọn kỹ size.", date: "09/11/2026" }
     ]
 };
+
+export function getReviewSummary(productId) {
+    const saved = localStorage.getItem("bikeReviews_" + productId);
+    const reviews = saved ? JSON.parse(saved) : (reviewsData[productId] || []);
+    let total = 0;
+    for (let i = 0; i < reviews.length; i++) {
+        total += reviews[i].rating;
+    }
+    return {
+        count: reviews.length,
+        average: reviews.length > 0 ? (total / reviews.length).toFixed(1) : 0,
+    };
+}
