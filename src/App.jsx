@@ -27,6 +27,8 @@ import AdminReports from "./pages/AdminReports.jsx";
 import AdminProductManagement from "./pages/AdminProductManagement.jsx";
 import AdminInventory from "./pages/AdminInventory.jsx";
 import Compare from "./pages/Compare.jsx";
+import NotFound from "./pages/NotFound.jsx";
+import Advisor from "./pages/Advisor.jsx";
 
 function AppLayout() {
   const { pathname } = useLocation();
@@ -62,6 +64,8 @@ function AppLayout() {
         <Route path="/admin/products" element={<AdminProducts />} />
         <Route path="/admin/reports" element={<AdminReports />} />
         <Route path="/admin" element={<AdminDashboard />} />
+        <Route path="*" element={<NotFound />} />
+        <Route path="/advisor" element={<Advisor />} />
       </Routes>
       {!isAdminPage && (
         <>

@@ -102,6 +102,7 @@ function Header() {
                     </div>
                     <div className="top-links">
                         <Link to="/journal">Cẩm nang đạp xe</Link>
+                        <Link to="/advisor">Tư vấn chọn xe</Link>
                         <a href="#footer">Hệ thống cửa hàng</a>
                     </div>
                 </div>

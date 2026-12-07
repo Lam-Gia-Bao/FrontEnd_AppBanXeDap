@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { productsData } from "../data/bikesData";
 import ProductReviews from "../components/ProductReviews.jsx";
@@ -32,6 +32,12 @@ function ProductDetail() {
         setWishlistIds(updatedList);
         localStorage.setItem("wishlistBikes", JSON.stringify(updatedList));
     };
+
+    useEffect(() => {
+        const saved = JSON.parse(localStorage.getItem("recentBikes") || "[]");
+        const updatedList = [product.id, ...saved.filter(itemId => itemId !== product.id)].slice(0, 4);
+        localStorage.setItem("recentBikes", JSON.stringify(updatedList));
+    }, [product.id]);
 
     const addToCart = () => {
         const savedCart = JSON.parse(localStorage.getItem("bikeTrendCart") || "[]");
