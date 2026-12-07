@@ -28,6 +28,15 @@ function Home() {
         return saved ? JSON.parse(saved) : [];
     });
 
+    const recentIds = JSON.parse(localStorage.getItem("recentBikes") || "[]");
+    const recentProducts = [];
+    for (let i = 0; i < recentIds.length; i++) {
+        const found = productsData.find(product => product.id === recentIds[i]);
+        if (found) {
+            recentProducts.push(found);
+        }
+    }
+
     useEffect(() => {
         const timer = setInterval(() => {
             setActiveBanner((currentBanner) => (currentBanner + 1) % bannerImages.length);
@@ -161,6 +170,30 @@ function Home() {
                     </div>
                 </div>
             </section>
+
+            {recentProducts.length > 0 && (
+                <section className="section recent-section">
+                    <div className="container">
+                        <div className="section-head">
+                            <div>
+                                <div className="eyebrow">Xem lại</div>
+                                <h2>Sản phẩm bạn đã xem</h2>
+                            </div>
+                        </div>
+                        <div className="recent-grid">
+                            {recentProducts.map(product => (
+                                <Link to={`/product/${product.id}`} key={product.id} className="recent-card">
+                                    <img src={product.image} alt={product.name} />
+                                    <div>
+                                        <h3>{product.name}</h3>
+                                        <strong className="price">{product.priceFormatted}</strong>
+                                    </div>
+                                </Link>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            )}
 
             <section className="section story" id="story">
                 <div className="container story-grid">
