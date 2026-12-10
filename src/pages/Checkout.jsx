@@ -1,7 +1,11 @@
 import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { productsData } from "../data/bikesData";
-import { getProductPricing } from "../data/promotions";
+import {
+    calculateVoucherDiscount,
+    findActiveVoucher,
+    getProductPricing,
+} from "../data/promotions";
 
 function Checkout() {
     const product = productsData[0];
@@ -10,19 +14,42 @@ function Checkout() {
     const selectedProduct = productsData.find((item) => item.id === Number(searchParams.get("product"))) || product;
     const [paymentMethod, setPaymentMethod] = useState("cod");
     const [quantity, setQuantity] = useState(Number(searchParams.get("quantity")) || 1);
+    const [voucherCode, setVoucherCode] = useState("");
+    const [appliedVoucher, setAppliedVoucher] = useState(null);
+    const [voucherNotice, setVoucherNotice] = useState("");
     const checkoutProduct = selectedProduct;
     const pricing = getProductPricing(checkoutProduct);
-    const total = pricing.price * quantity;
+    const saleSubtotal = pricing.price * quantity;
     const originalTotal = pricing.originalPrice * quantity;
-    const promotionSavings = originalTotal - total;
+    const promotionSavings = originalTotal - saleSubtotal;
+    const voucherSavings = calculateVoucherDiscount(appliedVoucher, saleSubtotal);
+    const total = saleSubtotal - voucherSavings;
     const formattedTotal = `${total.toLocaleString("vi-VN")}đ`;
     const formattedOriginalTotal = `${originalTotal.toLocaleString("vi-VN")}đ`;
     const formattedPromotionSavings = `${promotionSavings.toLocaleString("vi-VN")}đ`;
+    const formattedVoucherSavings = `${voucherSavings.toLocaleString("vi-VN")}đ`;
+
+    const applyVoucher = () => {
+        const voucher = findActiveVoucher(voucherCode);
+        if (!voucher) {
+            setAppliedVoucher(null);
+            setVoucherNotice("Mã voucher không hợp lệ, chưa được kích hoạt hoặc đã hết hạn.");
+            return;
+        }
+        if (saleSubtotal < voucher.minOrder) {
+            setAppliedVoucher(null);
+            setVoucherNotice(`Đơn hàng cần đạt tối thiểu ${voucher.minOrder.toLocaleString("vi-VN")}đ để dùng mã này.`);
+            return;
+        }
+        setAppliedVoucher(voucher);
+        setVoucherNotice(`Đã áp dụng voucher ${voucher.code}.`);
+    };
 
     const submitOrder = (event) => {
         event.preventDefault();
         alert("Đặt hàng thành công!");
-        navigate(`/checkout/success?product=${checkoutProduct.id}&quantity=${quantity}`);
+        const voucherQuery = appliedVoucher ? `&voucher=${encodeURIComponent(appliedVoucher.code)}` : "";
+        navigate(`/checkout/success?product=${checkoutProduct.id}&quantity=${quantity}${voucherQuery}`);
     };
 
     return (
@@ -81,6 +108,20 @@ function Checkout() {
                         </div>
                     </section>
 
+                    <section className="checkout-card checkout-voucher-card">
+                        <div className="checkout-card-heading"><h2>Mã giảm giá</h2></div>
+                        <div className="checkout-voucher-form">
+                            <input
+                                aria-label="Mã voucher"
+                                value={voucherCode}
+                                onChange={(event) => setVoucherCode(event.target.value)}
+                                placeholder="Nhập mã voucher"
+                            />
+                            <button type="button" onClick={applyVoucher}>Áp dụng</button>
+                        </div>
+                        {voucherNotice && <p className={`checkout-voucher-notice ${appliedVoucher ? "success" : ""}`} role="status">{voucherNotice}</p>}
+                    </section>
+
                     <section className="checkout-card checkout-payment">
                         <div className="checkout-card-heading"><h2>Chọn hình thức thanh toán</h2></div>
                         <label className="payment-option"><input type="radio" name="payment" checked={paymentMethod === "cod"} onChange={() => setPaymentMethod("cod")} /><span><strong>Thanh toán khi nhận hàng</strong><small>Vui lòng đặt cọc trước một phần giá trị đơn hàng bằng hình thức chuyển khoản.</small></span></label>
@@ -102,6 +143,10 @@ function Checkout() {
                     <div className="summary-line">
                         <span>Khuyến mãi</span>
                         <strong>{promotionSavings > 0 ? `-${formattedPromotionSavings}` : "0đ"}</strong>
+                    </div>
+                    <div className="summary-line">
+                        <span>Voucher {appliedVoucher ? `(${appliedVoucher.code})` : ""}</span>
+                        <strong>{voucherSavings > 0 ? `-${formattedVoucherSavings}` : "0đ"}</strong>
                     </div>
                     <div className="summary-total"><span>Tổng tiền</span><strong>{formattedTotal}</strong></div>
                     <small className="summary-note">(Đã bao gồm VAT)</small>

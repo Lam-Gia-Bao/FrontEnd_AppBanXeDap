@@ -173,6 +173,10 @@ export function AdminSidebar({ activeSection }) {
                     <AdminIcon name="products" />
                     Quản lý danh mục
                 </Link>
+                <Link className={activeSection === "promotions" ? "active" : ""} to="/admin/promotions">
+                    <AdminIcon name="promotions" />
+                    Quản lý khuyến mãi
+                </Link>
                 <Link className={activeSection === "inventory" ? "active" : ""} to="/admin/inventory">
                     <AdminIcon name="inventory" />
                     Quản lý kho
@@ -211,6 +215,7 @@ function AdminIcon({ name }) {
         overview: <><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /></>,
         orders: <><path d="M6 3.5h8l4 4V21H6z" /><path d="M14 3.5V8h4M9 12h6M9 16h6" /></>,
         products: <><path d="m3 7 9-4 9 4-9 4z" /><path d="M3 7v10l9 4 9-4V7M12 11v10" /></>,
+        promotions: <><path d="M12 3v18M3 12h18" /><circle cx="12" cy="12" r="9" /></>,
         inventory: <><path d="M4 5h16v14H4z" /><path d="M8 9h8M8 13h8M8 17h4" /></>,
         journal: <><path d="M5 4h14v16H5z" /><path d="M8 8h8M8 12h8M8 16h5" /></>,
         revenue: <><path d="M3 17 9 11l4 4 8-9" /><path d="M15 6h6v6" /></>,
