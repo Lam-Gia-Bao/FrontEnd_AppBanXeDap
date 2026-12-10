@@ -1,15 +1,15 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { journalData } from "../data/bikesData";
-
-const topics = ["Tất cả", "Phong cách sống", "Mẹo hay", "Trang bị"];
+import { loadJournalArticles } from "../data/adminJournal";
 
 function Journal() {
     const [selectedTopic, setSelectedTopic] = useState("Tất cả");
     const [heightInput, setHeightInput] = useState("");
     const [sizeResult, setSizeResult] = useState(null);
+    const [journalArticles] = useState(loadJournalArticles);
+    const topics = ["Tất cả", ...new Set(journalArticles.map((article) => article.category))];
 
-    const filteredArticles = journalData.filter(article => {
+    const filteredArticles = journalArticles.filter(article => {
         return selectedTopic === "Tất cả" || article.category === selectedTopic;
     });
 
