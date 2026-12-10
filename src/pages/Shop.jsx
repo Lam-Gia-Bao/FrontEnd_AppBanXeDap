@@ -1,12 +1,14 @@
 import { useState, useMemo, useEffect } from "react";
-import { productsData, categoriesData, countProducts } from "../data/bikesData";
+import { productsData, countProducts } from "../data/bikesData";
 import { Link, useSearchParams } from "react-router-dom";
 import ProductRating from "../components/ProductRating.jsx";
 import ProductPrice from "../components/ProductPrice.jsx";
 import { getProductPricing } from "../data/promotions";
+import { loadAdminCategories } from "../data/adminCategories";
 
 function Shop() {
     const [searchParams, setSearchParams] = useSearchParams();
+    const [categories] = useState(loadAdminCategories);
     const initialCategory = searchParams.get("category") || "Tất cả";
     const initialSearch = searchParams.get("q") || "";
 
@@ -149,7 +151,7 @@ function Shop() {
             </div>
 
             <div className="shop-categories">
-                {categoriesData.map(cat => (
+                {categories.map(cat => (
                     <button
                         key={cat.id}
                         type="button"

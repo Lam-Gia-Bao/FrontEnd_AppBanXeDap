@@ -3572,6 +3572,14 @@ header.site-header {
   min-width: 1000px;
 }
 
+.admin-category-table-wrap table {
+  min-width: 720px;
+}
+
+.admin-category-modal {
+  width: min(100%, 560px);
+}
+
 .admin-journal-modal {
   width: min(100%, 760px);
 }

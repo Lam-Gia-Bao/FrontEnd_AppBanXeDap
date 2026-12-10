@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import { categoriesData, productsData, countProducts } from "../data/bikesData";
+import { productsData, countProducts } from "../data/bikesData";
 import { loadJournalArticles } from "../data/adminJournal";
 import ProductRating from "../components/ProductRating.jsx";
 import ProductPrice from "../components/ProductPrice.jsx";
 import { getProductPricing, promotionProducts } from "../data/promotions";
+import { loadAdminCategories } from "../data/adminCategories";
 import { Link } from "react-router-dom";
 import banner1 from "../assets/banners/banner-1.png";
 import banner2 from "../assets/banners/banner-2.png";
@@ -24,7 +25,8 @@ const bannerImages = [
 function Home() {
     const [activeBanner, setActiveBanner] = useState(0);
     const [journalArticles] = useState(loadJournalArticles);
-    const homeCategories = categoriesData.filter(cat => cat.name !== "Tất cả").slice(0, 4);
+    const [categories] = useState(loadAdminCategories);
+    const homeCategories = categories.filter(cat => cat.name !== "Tất cả").slice(0, 4);
     const featuredProducts = productsData.slice(0, 6);
     const homeArticles = journalArticles.slice(0, 3);
 

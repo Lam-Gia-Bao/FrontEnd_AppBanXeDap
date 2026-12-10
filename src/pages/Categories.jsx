@@ -1,14 +1,12 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { categoriesData, productsData } from "../data/bikesData";
+import { productsData } from "../data/bikesData";
 import { adminProductsData } from "../data/adminProducts";
 import ProductPrice from "../components/ProductPrice.jsx";
 import ProductRating from "../components/ProductRating.jsx";
 import { getProductPricing, promotionProducts } from "../data/promotions";
+import { loadAdminCategories } from "../data/adminCategories";
 
-const bikeCategories = categoriesData.filter((category) =>
-    category.name !== "Tất cả" && category.name !== "Phụ kiện"
-);
 const hotProducts = productsData.filter((product) =>
     product.badge === "NỔI BẬT" || product.badge === "CAO CẤP"
 );
@@ -78,7 +76,11 @@ function ProductGrid({ products }) {
 
 function Categories() {
     const [searchParams] = useSearchParams();
+    const [categories] = useState(loadAdminCategories);
     const productsSectionRef = useRef(null);
+    const bikeCategories = categories.filter((category) =>
+        category.name !== "Tất cả" && category.name !== "Phụ kiện"
+    );
     const selectedCategory = searchParams.get("category");
     const selectedCollectionId = searchParams.get("collection");
     const selectedCollection = collections.find((collection) => collection.id === selectedCollectionId);

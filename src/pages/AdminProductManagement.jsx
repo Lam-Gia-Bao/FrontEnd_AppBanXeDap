@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { categoriesData } from "../data/bikesData";
 import { adminCatalogStorageKey, loadAdminCatalogProducts } from "../data/adminCatalog";
+import { loadAdminCategories } from "../data/adminCategories";
 import { AdminSidebar } from "./AdminDashboard.jsx";
 
 const emptyProduct = {
@@ -15,6 +16,7 @@ const emptyProduct = {
 
 function AdminProductManagement() {
     const [products, setProducts] = useState(loadAdminCatalogProducts);
+    const [categories] = useState(loadAdminCategories);
     const [searchTerm, setSearchTerm] = useState("");
     const [selectedCategory, setSelectedCategory] = useState("Tất cả");
     const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -144,7 +146,7 @@ function AdminProductManagement() {
                         <label className="admin-catalog-category">
                             <span className="sr-only">Lọc theo danh mục</span>
                             <select value={selectedCategory} onChange={(event) => setSelectedCategory(event.target.value)}>
-                                {categoriesData.map((category) => (
+                                {categories.map((category) => (
                                     <option key={category.id} value={category.name}>{category.name}</option>
                                 ))}
                             </select>
@@ -231,7 +233,7 @@ function AdminProductManagement() {
                                 <label>
                                     Danh mục *
                                     <select name="category" value={draft.category} onChange={(event) => setDraft({ ...draft, category: event.target.value })} required>
-                                        {categoriesData.filter((category) => category.name !== "Tất cả").map((category) => (
+                                        {categories.filter((category) => category.name !== "Tất cả").map((category) => (
                                             <option key={category.id} value={category.name}>{category.name}</option>
                                         ))}
                                     </select>
