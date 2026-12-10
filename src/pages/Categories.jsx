@@ -4,7 +4,7 @@ import { productsData } from "../data/bikesData";
 import { adminProductsData } from "../data/adminProducts";
 import ProductPrice from "../components/ProductPrice.jsx";
 import ProductRating from "../components/ProductRating.jsx";
-import { getProductPricing, promotionProducts } from "../data/promotions";
+import { getProductPricing, getPromotionProducts } from "../data/promotions";
 import { loadAdminCategories } from "../data/adminCategories";
 
 const hotProducts = productsData.filter((product) =>
@@ -17,36 +17,38 @@ const bestSellingProducts = adminProductsData
     .map((item) => productsData.find((product) => product.id === item.productId))
     .filter(Boolean);
 
-const collections = [
-    {
-        id: "best-selling",
-        title: "Bán chạy",
-        description: "Những mẫu xe được khách hàng lựa chọn nhiều.",
-        image: bestSellingProducts[0]?.image,
-        products: bestSellingProducts,
-    },
-    {
-        id: "promotions",
-        title: "Khuyến mãi",
-        description: "Sản phẩm đang có giá ưu đãi.",
-        image: promotionProducts[0]?.image,
-        products: promotionProducts,
-    },
-    {
-        id: "accessories",
-        title: "Phụ kiện",
-        description: "Trang bị cần thiết cho mỗi chuyến đi.",
-        image: accessoryProducts[0]?.image,
-        products: accessoryProducts,
-    },
-    {
-        id: "hot",
-        title: "HOT",
-        description: "Sản phẩm nổi bật và cao cấp.",
-        image: hotProducts[0]?.image,
-        products: hotProducts,
-    },
-];
+function getCollections(promotionProducts) {
+    return [
+        {
+            id: "best-selling",
+            title: "Bán chạy",
+            description: "Những mẫu xe được khách hàng lựa chọn nhiều.",
+            image: bestSellingProducts[0]?.image,
+            products: bestSellingProducts,
+        },
+        {
+            id: "promotions",
+            title: "Khuyến mãi",
+            description: "Sản phẩm đang có giá ưu đãi.",
+            image: promotionProducts[0]?.image,
+            products: promotionProducts,
+        },
+        {
+            id: "accessories",
+            title: "Phụ kiện",
+            description: "Trang bị cần thiết cho mỗi chuyến đi.",
+            image: accessoryProducts[0]?.image,
+            products: accessoryProducts,
+        },
+        {
+            id: "hot",
+            title: "HOT",
+            description: "Sản phẩm nổi bật và cao cấp.",
+            image: hotProducts[0]?.image,
+            products: hotProducts,
+        },
+    ];
+}
 
 function ProductGrid({ products }) {
     return (
@@ -78,6 +80,7 @@ function Categories() {
     const [searchParams] = useSearchParams();
     const [categories] = useState(loadAdminCategories);
     const productsSectionRef = useRef(null);
+    const collections = getCollections(getPromotionProducts());
     const bikeCategories = categories.filter((category) =>
         category.name !== "Tất cả" && category.name !== "Phụ kiện"
     );

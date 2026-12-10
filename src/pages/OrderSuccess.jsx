@@ -1,6 +1,6 @@
 import { Link, useSearchParams } from "react-router-dom";
 import { productsData } from "../data/bikesData";
-import { getProductPricing } from "../data/promotions";
+import { calculateVoucherDiscount, findVoucher, getProductPricing } from "../data/promotions";
 
 function OrderSuccess() {
     const [searchParams] = useSearchParams();
@@ -11,8 +11,12 @@ function OrderSuccess() {
     const subtotal = pricing.price * quantity;
     const originalSubtotal = pricing.originalPrice * quantity;
     const promotionSavings = originalSubtotal - subtotal;
+    const voucher = findVoucher(searchParams.get("voucher") || "");
+    const voucherSavings = calculateVoucherDiscount(voucher, subtotal);
+    const total = subtotal - voucherSavings;
     const orderCode = "BT" + String(91339 + product.id).padStart(5, "0");
     const formattedSubtotal = `${subtotal.toLocaleString("vi-VN")}đ`;
+    const formattedTotal = `${total.toLocaleString("vi-VN")}đ`;
     const formattedOriginalSubtotal = `${originalSubtotal.toLocaleString("vi-VN")}đ`;
 
     return (
@@ -56,9 +60,10 @@ function OrderSuccess() {
                             <span>Khuyến mãi</span>
                             <strong>{promotionSavings > 0 ? `-${promotionSavings.toLocaleString("vi-VN")}đ` : "0đ"}</strong>
                         </div>
+                        {voucher && <div><span>Voucher ({voucher.code})</span><strong>-{voucherSavings.toLocaleString("vi-VN")}đ</strong></div>}
                         <div><span>Tạm tính</span><strong>{formattedOriginalSubtotal}</strong></div>
                         <div><span>Phí vận chuyển</span><strong>Miễn phí</strong></div>
-                        <div className="success-grand-total"><span>Tổng cộng</span><strong>{formattedSubtotal}</strong></div>
+                        <div className="success-grand-total"><span>Tổng cộng</span><strong>{formattedTotal}</strong></div>
                     </div>
                 </section>
 

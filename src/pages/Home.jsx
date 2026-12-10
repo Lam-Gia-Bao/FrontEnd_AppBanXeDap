@@ -3,7 +3,7 @@ import { productsData, countProducts } from "../data/bikesData";
 import { loadJournalArticles } from "../data/adminJournal";
 import ProductRating from "../components/ProductRating.jsx";
 import ProductPrice from "../components/ProductPrice.jsx";
-import { getProductPricing, promotionProducts } from "../data/promotions";
+import { getActivePromotionPrograms, getProductPricing, getPromotionProducts } from "../data/promotions";
 import { loadAdminCategories } from "../data/adminCategories";
 import { Link } from "react-router-dom";
 import banner1 from "../assets/banners/banner-1.png";
@@ -26,6 +26,8 @@ function Home() {
     const [activeBanner, setActiveBanner] = useState(0);
     const [journalArticles] = useState(loadJournalArticles);
     const [categories] = useState(loadAdminCategories);
+    const activePromotionProgram = getActivePromotionPrograms()[0];
+    const promotionProducts = getPromotionProducts();
     const homeCategories = categories.filter(cat => cat.name !== "Tất cả").slice(0, 4);
     const featuredProducts = productsData.slice(0, 6);
     const homeArticles = journalArticles.slice(0, 3);
@@ -131,13 +133,13 @@ function Home() {
                     </div>
                     <div className="promo-campaign">
                         <div>
-                            <span className="promo-campaign-label">ƯU ĐÃI ĐẶC BIỆT</span>
+                            <span className="promo-campaign-label">{activePromotionProgram?.name || "ƯU ĐÃI ĐẶC BIỆT"}</span>
                             <h3>Chọn xe yêu thích, nhận giá tốt hơn</h3>
-                            <p>Ưu đãi áp dụng cho một số mẫu xe BikeTrend. Giá giảm sẽ được giữ xuyên suốt từ sản phẩm đến thanh toán.</p>
+                            <p>{activePromotionProgram?.description || "Ưu đãi áp dụng cho một số mẫu xe BikeTrend. Giá giảm sẽ được giữ xuyên suốt từ sản phẩm đến thanh toán."}</p>
                         </div>
-                        <strong>Giảm đến {Math.max(...promotionProducts.map((product) => getProductPricing(product).discountPercent))}%</strong>
+                        <strong>Giảm đến {Math.max(0, ...promotionProducts.map((product) => getProductPricing(product).discountPercent))}%</strong>
                     </div>
-                    <div className="product-grid promo-product-grid">
+                    {promotionProducts.length > 0 ? <div className="product-grid promo-product-grid">
                         {promotionProducts.map((product) => (
                             <Link to={`/product/${product.id}`} key={product.id} className="product-card">
                                 <div className="product-photo">
@@ -160,7 +162,7 @@ function Home() {
                                 </div>
                             </Link>
                         ))}
-                    </div>
+                    </div> : <p className="promo-empty">Hiện chưa có sản phẩm khuyến mãi.</p>}
                 </div>
             </section>
 
