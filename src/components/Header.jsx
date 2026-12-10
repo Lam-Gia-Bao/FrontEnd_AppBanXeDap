@@ -119,8 +119,7 @@ function Header() {
                         <Link to="/shop" onClick={() => setOpenMenu(false)}>Cửa hàng</Link>
                         <Link to="/wishlist" onClick={() => setOpenMenu(false)}>Yêu thích</Link>
                         <Link to="/compare" onClick={() => setOpenMenu(false)}>So sánh</Link>
-                        <a href="#categories" onClick={() => setOpenMenu(false)}>Danh mục</a>
-                        <a href="#products" onClick={() => setOpenMenu(false)}>Sản phẩm</a>
+                        <Link to="/categories" onClick={() => setOpenMenu(false)}>Danh mục</Link>
                         <a href="#story" onClick={() => setOpenMenu(false)}>Về BikeTrend</a>
                         <Link to="/journal" onClick={() => setOpenMenu(false)}>Tin tức</Link>
                         <Link className="admin-nav-link" to="/admin" onClick={() => setOpenMenu(false)}>Admin</Link>
