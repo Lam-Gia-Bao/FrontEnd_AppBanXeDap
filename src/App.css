@@ -3723,6 +3723,61 @@ header {
   margin-top: 14px;
 }
 
+.admin-restock-feedback-backdrop {
+  z-index: 70;
+}
+
+.admin-restock-feedback {
+  width: min(100%, 440px);
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--white);
+  box-shadow: 0 24px 70px rgba(10, 25, 17, .24);
+  text-align: center;
+}
+
+.admin-restock-feedback-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  color: #72580b;
+  background: #fbf3d9;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.admin-restock-feedback.success .admin-restock-feedback-icon {
+  color: var(--green);
+  background: #e9f2e7;
+}
+
+.admin-restock-feedback.error .admin-restock-feedback-icon {
+  color: #a53d35;
+  background: #f8eae6;
+}
+
+.admin-restock-feedback h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 21px;
+  letter-spacing: -.5px;
+}
+
+.admin-restock-feedback p {
+  margin: 10px 0 20px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.admin-restock-feedback .admin-product-form-actions {
+  justify-content: center;
+}
+
 .admin-catalog-product {
   display: flex;
   align-items: center;

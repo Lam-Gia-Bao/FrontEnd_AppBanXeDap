@@ -44,6 +44,8 @@ function AdminInventory() {
     const [restockQuantity, setRestockQuantity] = useState("");
     const [restockItems, setRestockItems] = useState([]);
     const [restockNotice, setRestockNotice] = useState("");
+    const [isRestockConfirmOpen, setIsRestockConfirmOpen] = useState(false);
+    const [restockResult, setRestockResult] = useState(null);
     const sortableColumns = [
         { key: "id", label: "Mã SP", getValue: (product) => product.id },
         { key: "quantity", label: "Số lượng tồn", getValue: (product) => inventory[product.id] },
@@ -137,6 +139,8 @@ function AdminInventory() {
         setRestockQuantity("");
         setRestockItems([]);
         setRestockNotice("");
+        setIsRestockConfirmOpen(false);
+        setRestockResult(null);
         setIsRestockOpen(true);
     }
 
@@ -175,18 +179,19 @@ function AdminInventory() {
             return;
         }
 
-        const confirmed = window.confirm(
-            `Xác nhận nhập ${restockItems.length} loại sản phẩm vào kho? Số lượng sẽ được cộng thêm vào tồn hiện tại.`
-        );
-        if (!confirmed) {
-            return;
-        }
+        setIsRestockConfirmOpen(true);
+    }
 
+    function commitRestock() {
+        setIsRestockConfirmOpen(false);
         const updatedInventory = { ...inventory };
         for (const item of restockItems) {
             const nextQuantity = updatedInventory[item.productId] + item.quantity;
             if (!Number.isSafeInteger(nextQuantity)) {
-                setRestockNotice("Số lượng nhập vượt quá giới hạn cho phép.");
+                setRestockResult({
+                    status: "error",
+                    message: "Số lượng nhập vượt quá giới hạn cho phép. Tồn kho chưa được thay đổi.",
+                });
                 return;
             }
             updatedInventory[item.productId] = nextQuantity;
@@ -195,7 +200,10 @@ function AdminInventory() {
         try {
             localStorage.setItem(inventoryStorageKey, JSON.stringify(updatedInventory));
         } catch {
-            setRestockNotice("Không thể lưu tồn kho. Vui lòng kiểm tra dung lượng trình duyệt.");
+            setRestockResult({
+                status: "error",
+                message: "Không thể lưu tồn kho. Vui lòng kiểm tra dung lượng trình duyệt. Tồn kho chưa được cập nhật.",
+            });
             return;
         }
 
@@ -209,6 +217,10 @@ function AdminInventory() {
         });
         setIsRestockOpen(false);
         setNotice("Đã nhập hàng và cập nhật số lượng tồn kho.");
+        setRestockResult({
+            status: "success",
+            message: `Đã nhập thành công ${restockItems.length} loại sản phẩm và cập nhật tồn kho.`,
+        });
     }
 
     return (
@@ -448,10 +460,56 @@ function AdminInventory() {
                                 })}
                                 <div className="admin-product-form-actions">
                                     <button type="button" className="secondary" onClick={() => setIsRestockOpen(false)}>Hủy</button>
-                                    <button type="button" className="primary" onClick={handleRestockConfirm}>Xác nhận nhập hàng</button>
+                                    <button type="button" className="primary" onClick={handleRestockConfirm}>Nhập hàng</button>
                                 </div>
                             </div>
                         )}
+                    </section>
+                </div>
+            )}
+
+            {isRestockConfirmOpen && (
+                <div className="admin-product-modal-backdrop admin-restock-feedback-backdrop">
+                    <section className="admin-restock-feedback" role="dialog" aria-modal="true" aria-labelledby="admin-restock-confirm-title">
+                        <span className="admin-restock-feedback-icon" aria-hidden="true">?</span>
+                        <h2 id="admin-restock-confirm-title">Xác nhận nhập hàng</h2>
+                        <p>
+                            Bạn sắp nhập {restockItems.length} loại sản phẩm
+                            {" "}({restockItems.reduce((total, item) => total + item.quantity, 0).toLocaleString("vi-VN")} sản phẩm).
+                            Số lượng sẽ được cộng vào tồn kho hiện tại.
+                        </p>
+                        <div className="admin-product-form-actions">
+                            <button type="button" className="secondary" onClick={() => setIsRestockConfirmOpen(false)}>Quay lại</button>
+                            <button type="button" className="primary" onClick={commitRestock}>Xác nhận nhập</button>
+                        </div>
+                    </section>
+                </div>
+            )}
+
+            {restockResult && (
+                <div className="admin-product-modal-backdrop admin-restock-feedback-backdrop">
+                    <section
+                        className={`admin-restock-feedback ${restockResult.status}`}
+                        role="alertdialog"
+                        aria-modal="true"
+                        aria-labelledby="admin-restock-result-title"
+                    >
+                        <span className="admin-restock-feedback-icon" aria-hidden="true">
+                            {restockResult.status === "success" ? "✓" : "!"}
+                        </span>
+                        <h2 id="admin-restock-result-title">
+                            {restockResult.status === "success" ? "Nhập hàng thành công" : "Nhập hàng thất bại"}
+                        </h2>
+                        <p>{restockResult.message}</p>
+                        <div className="admin-product-form-actions">
+                            <button
+                                type="button"
+                                className="primary"
+                                onClick={() => setRestockResult(null)}
+                            >
+                                Đóng
+                            </button>
+                        </div>
                     </section>
                 </div>
             )}
