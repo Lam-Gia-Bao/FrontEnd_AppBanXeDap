@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { productsData } from "../data/bikesData";
+import { getProductPricing } from "../data/promotions";
 
 function Checkout() {
     const product = productsData[0];
@@ -10,8 +11,13 @@ function Checkout() {
     const [paymentMethod, setPaymentMethod] = useState("cod");
     const [quantity, setQuantity] = useState(Number(searchParams.get("quantity")) || 1);
     const checkoutProduct = selectedProduct;
-    const total = checkoutProduct.price * quantity;
+    const pricing = getProductPricing(checkoutProduct);
+    const total = pricing.price * quantity;
+    const originalTotal = pricing.originalPrice * quantity;
+    const promotionSavings = originalTotal - total;
     const formattedTotal = `${total.toLocaleString("vi-VN")}đ`;
+    const formattedOriginalTotal = `${originalTotal.toLocaleString("vi-VN")}đ`;
+    const formattedPromotionSavings = `${promotionSavings.toLocaleString("vi-VN")}đ`;
 
     const submitOrder = (event) => {
         event.preventDefault();
@@ -41,7 +47,10 @@ function Checkout() {
                                 <strong>{checkoutProduct.name}</strong>
                                 <small>{checkoutProduct.desc}</small>
                             </div>
-                            <strong className="checkout-product-price">{checkoutProduct.priceFormatted}</strong>
+                            <span className="checkout-product-price-wrap">
+                                <strong className="checkout-product-price">{pricing.priceFormatted}</strong>
+                                {pricing.discountPercent > 0 && <del>{pricing.originalPriceFormatted}</del>}
+                            </span>
                             <div className="checkout-quantity">
                                 <button type="button" onClick={() => setQuantity(Math.max(1, quantity - 1))}>−</button>
                                 <span>{quantity}</span>
@@ -88,9 +97,12 @@ function Checkout() {
 
                 <aside className="checkout-summary">
                     <h2>Thông tin đơn hàng</h2>
-                    <div className="summary-line"><span>Tạm tính</span><strong>{formattedTotal}</strong></div>
+                    <div className="summary-line"><span>Tạm tính</span><strong>{formattedOriginalTotal}</strong></div>
                     <div className="summary-line"><span>Phí vận chuyển</span><strong>Miễn phí</strong></div>
-                    <div className="summary-line"><span>Khuyến mãi</span><strong>0đ</strong></div>
+                    <div className="summary-line">
+                        <span>Khuyến mãi</span>
+                        <strong>{promotionSavings > 0 ? `-${formattedPromotionSavings}` : "0đ"}</strong>
+                    </div>
                     <div className="summary-total"><span>Tổng tiền</span><strong>{formattedTotal}</strong></div>
                     <small className="summary-note">(Đã bao gồm VAT)</small>
                     <button className="checkout-submit" type="submit" form="checkout-form">Mua hàng</button>

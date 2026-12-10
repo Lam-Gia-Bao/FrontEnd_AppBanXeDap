@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { categoriesData, productsData, countProducts } from "../data/bikesData";
 import { loadJournalArticles } from "../data/adminJournal";
 import ProductRating from "../components/ProductRating.jsx";
+import ProductPrice from "../components/ProductPrice.jsx";
+import { getProductPricing, promotionProducts } from "../data/promotions";
 import { Link } from "react-router-dom";
 import banner1 from "../assets/banners/banner-1.png";
 import banner2 from "../assets/banners/banner-2.png";
@@ -139,6 +141,50 @@ function Home() {
                 </div>
             </section>
 
+            <section className="section promo-section" id="promotions">
+                <div className="container">
+                    <div className="section-head">
+                        <div>
+                            <div className="eyebrow">Ưu đãi BikeTrend</div>
+                            <h2>Chương trình khuyến mãi</h2>
+                        </div>
+                        <Link className="text-link" to="/shop">Khám phá cửa hàng</Link>
+                    </div>
+                    <div className="promo-campaign">
+                        <div>
+                            <span className="promo-campaign-label">ƯU ĐÃI ĐẶC BIỆT</span>
+                            <h3>Chọn xe yêu thích, nhận giá tốt hơn</h3>
+                            <p>Ưu đãi áp dụng cho một số mẫu xe BikeTrend. Giá giảm sẽ được giữ xuyên suốt từ sản phẩm đến thanh toán.</p>
+                        </div>
+                        <strong>Giảm đến {Math.max(...promotionProducts.map((product) => getProductPricing(product).discountPercent))}%</strong>
+                    </div>
+                    <div className="product-grid promo-product-grid">
+                        {promotionProducts.map((product) => (
+                            <Link to={`/product/${product.id}`} key={product.id} className="product-card">
+                                <div className="product-photo">
+                                    <span className="promo-product-badge">GIẢM {getProductPricing(product).discountPercent}%</span>
+                                    <button
+                                        type="button"
+                                        className={`heart ${wishlistIds.includes(product.id) ? "active" : ""}`}
+                                        aria-label="Thêm vào yêu thích"
+                                        onClick={(event) => handleHeartClick(event, product.id)}
+                                    >
+                                        {wishlistIds.includes(product.id) ? "♥" : "♡"}
+                                    </button>
+                                    <img src={product.image} alt={product.name} />
+                                </div>
+                                <div className="product-info">
+                                    <h3>{product.name}</h3>
+                                    <p>{product.desc}</p>
+                                    <ProductRating productId={product.id} />
+                                    <ProductPrice product={product} />
+                                </div>
+                            </Link>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
             <section className="section products" id="products">
                 <div className="container">
                     <div className="section-head">
@@ -167,7 +213,7 @@ function Home() {
                                     <h3>{product.name}</h3>
                                     <p>{product.desc}</p>
                                     <ProductRating productId={product.id} />
-                                    <strong className="price">{product.priceFormatted}</strong>
+                                    <ProductPrice product={product} />
                                 </div>
                             </Link>
                         ))}
@@ -190,7 +236,7 @@ function Home() {
                                     <img src={product.image} alt={product.name} />
                                     <div>
                                         <h3>{product.name}</h3>
-                                        <strong className="price">{product.priceFormatted}</strong>
+                                        <ProductPrice product={product} />
                                     </div>
                                 </Link>
                             ))}

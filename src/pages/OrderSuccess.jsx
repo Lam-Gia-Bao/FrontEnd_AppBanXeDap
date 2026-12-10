@@ -1,14 +1,19 @@
 import { Link, useSearchParams } from "react-router-dom";
 import { productsData } from "../data/bikesData";
+import { getProductPricing } from "../data/promotions";
 
 function OrderSuccess() {
     const [searchParams] = useSearchParams();
     const fallbackProduct = productsData[0];
     const product = productsData.find((item) => item.id === Number(searchParams.get("product"))) || fallbackProduct;
     const quantity = Number(searchParams.get("quantity")) || 1;
-    const subtotal = product.price * quantity;
+    const pricing = getProductPricing(product);
+    const subtotal = pricing.price * quantity;
+    const originalSubtotal = pricing.originalPrice * quantity;
+    const promotionSavings = originalSubtotal - subtotal;
     const orderCode = "BT" + String(91339 + product.id).padStart(5, "0");
     const formattedSubtotal = `${subtotal.toLocaleString("vi-VN")}đ`;
+    const formattedOriginalSubtotal = `${originalSubtotal.toLocaleString("vi-VN")}đ`;
 
     return (
         <main className="success-page">
@@ -47,8 +52,11 @@ function OrderSuccess() {
                         <strong className="success-product-price">{formattedSubtotal}</strong>
                     </div>
                     <div className="success-costs">
-                        <div><span>Khuyến mãi</span><strong>0đ</strong></div>
-                        <div><span>Tạm tính</span><strong>{formattedSubtotal}</strong></div>
+                        <div>
+                            <span>Khuyến mãi</span>
+                            <strong>{promotionSavings > 0 ? `-${promotionSavings.toLocaleString("vi-VN")}đ` : "0đ"}</strong>
+                        </div>
+                        <div><span>Tạm tính</span><strong>{formattedOriginalSubtotal}</strong></div>
                         <div><span>Phí vận chuyển</span><strong>Miễn phí</strong></div>
                         <div className="success-grand-total"><span>Tổng cộng</span><strong>{formattedSubtotal}</strong></div>
                     </div>

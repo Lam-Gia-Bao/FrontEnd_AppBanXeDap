@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { productsData } from "../data/bikesData";
 import ProductRating from "../components/ProductRating.jsx";
+import ProductPrice from "../components/ProductPrice.jsx";
+import { getProductPricing } from "../data/promotions";
 
 const purposes = [
     { value: "city", label: "Đi học, đi làm trong thành phố" },
@@ -73,7 +75,9 @@ function Advisor() {
         }
         setError("");
         const categories = purposeCategories[purpose];
-        const matchedProducts = productsData.filter(product => categories.includes(product.category) && checkBudget(product.price, budget));
+        const matchedProducts = productsData.filter((product) =>
+            categories.includes(product.category) && checkBudget(getProductPricing(product).price, budget)
+        );
         setResult({ frameSize: getFrameSize(h), categories: categories, products: matchedProducts });
     };
 
@@ -159,7 +163,7 @@ function Advisor() {
                                         <h3>{product.name}</h3>
                                         <p>{product.desc}</p>
                                         <ProductRating productId={product.id} />
-                                        <strong className="price">{product.priceFormatted}</strong>
+                                        <ProductPrice product={product} />
                                     </div>
                                 </Link>
                             ))}
