@@ -108,7 +108,7 @@ function Header() {
                 </div>
             </div>
 
-            <header className={openSearch ? "header-search-open" : ""}>
+            <header className={`site-header${openSearch ? " header-search-open" : ""}`}>
                 <div className="container nav">
                     <Link className="logo" to="/" onClick={handleHomeClick}>
                         <span className="logo-mark">⚙</span>BikeTrend
@@ -120,7 +120,7 @@ function Header() {
                         <Link to="/wishlist" onClick={() => setOpenMenu(false)}>Yêu thích</Link>
                         <Link to="/compare" onClick={() => setOpenMenu(false)}>So sánh</Link>
                         <Link to="/categories" onClick={() => setOpenMenu(false)}>Danh mục</Link>
-                        <a href="#story" onClick={() => setOpenMenu(false)}>Về BikeTrend</a>
+                        <Link to="/about" onClick={() => setOpenMenu(false)}>Về BikeTrend</Link>
                         <Link to="/journal" onClick={() => setOpenMenu(false)}>Tin tức</Link>
                         <Link className="admin-nav-link" to="/admin" onClick={() => setOpenMenu(false)}>Admin</Link>
                     </nav>
