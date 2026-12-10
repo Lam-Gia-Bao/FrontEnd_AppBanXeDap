@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { productsData } from "../data/bikesData";
 import ProductReviews from "../components/ProductReviews.jsx";
 import ProductRating from "../components/ProductRating.jsx";
+import ProductPrice from "../components/ProductPrice.jsx";
 
 function ProductDetail() {
     const { id } = useParams();
@@ -100,7 +101,7 @@ function ProductDetail() {
                             <ProductRating productId={product.id} />
                             <button type="button" onClick={() => setActiveTab("reviews")}>Xem đánh giá</button>
                         </div>
-                        <div className="detail-price">{product.priceFormatted}</div>
+                        <ProductPrice product={product} className="detail-price" />
                         <p className="detail-intro">
                             Thiết kế thanh lịch, vận hành êm ái và bền bỉ cho mọi hành trình trong thành phố.
                             Sẵn sàng đồng hành cùng bạn mỗi ngày.
@@ -175,7 +176,7 @@ function ProductDetail() {
                                     <h3>{item.name}</h3>
                                     <p>{item.desc}</p>
                                     <ProductRating productId={item.id} />
-                                    <strong className="price">{item.priceFormatted}</strong>
+                                    <ProductPrice product={item} />
                                 </div>
                             </Link>
                         ))}

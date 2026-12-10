@@ -2,6 +2,8 @@ import { useState, useMemo, useEffect } from "react";
 import { productsData, categoriesData, countProducts } from "../data/bikesData";
 import { Link, useSearchParams } from "react-router-dom";
 import ProductRating from "../components/ProductRating.jsx";
+import ProductPrice from "../components/ProductPrice.jsx";
+import { getProductPricing } from "../data/promotions";
 
 function Shop() {
     const [searchParams, setSearchParams] = useSearchParams();
@@ -82,17 +84,18 @@ function Shop() {
                 || product.desc.toLowerCase().includes(keyword);
             const matchCategory = selectedCategory === "Tất cả" || product.category === selectedCategory;
             let matchPrice = true;
-            if (priceFilter === "under-10") matchPrice = product.price < 10000000;
-            if (priceFilter === "10-15") matchPrice = product.price >= 10000000 && product.price <= 15000000;
-            if (priceFilter === "over-15") matchPrice = product.price > 15000000;
+            const price = getProductPricing(product).price;
+            if (priceFilter === "under-10") matchPrice = price < 10000000;
+            if (priceFilter === "10-15") matchPrice = price >= 10000000 && price <= 15000000;
+            if (priceFilter === "over-15") matchPrice = price > 15000000;
             return matchName && matchCategory && matchPrice;
         });
 
         if (sortBy === "price-asc") {
-            return [...list].sort((a, b) => a.price - b.price);
+            return [...list].sort((a, b) => getProductPricing(a).price - getProductPricing(b).price);
         }
         if (sortBy === "price-desc") {
-            return [...list].sort((a, b) => b.price - a.price);
+            return [...list].sort((a, b) => getProductPricing(b).price - getProductPricing(a).price);
         }
         if (sortBy === "name-asc") {
             return [...list].sort((a, b) => a.name.localeCompare(b.name));
@@ -193,8 +196,8 @@ function Shop() {
                                 <div className="product-info">
                                     <h3>{product.name}</h3>
                                     <p>{product.desc}</p>
-                                <ProductRating productId={product.id} />
-                                    <strong className="price">{product.priceFormatted}</strong>
+                                    <ProductRating productId={product.id} />
+                                    <ProductPrice product={product} />
                                     <button
                                         type="button"
                                         className={`compare-btn ${compareIds.includes(product.id) ? "active" : ""}`}

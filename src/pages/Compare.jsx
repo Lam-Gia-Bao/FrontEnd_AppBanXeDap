@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { productsData, specsData } from "../data/bikesData";
+import { getProductPricing } from "../data/promotions";
 
 function Compare() {
     const [compareIds, setCompareIds] = useState(() => {
@@ -80,7 +81,15 @@ function Compare() {
                         </tr>
                         <tr>
                             <th>Giá bán</th>
-                            {compareProducts.map(product => <td key={product.id} className="compare-price">{product.priceFormatted}</td>)}
+                            {compareProducts.map((product) => {
+                                const pricing = getProductPricing(product);
+                                return (
+                                    <td key={product.id} className="compare-price">
+                                        {pricing.priceFormatted}
+                                        {pricing.discountPercent > 0 && <del>{pricing.originalPriceFormatted}</del>}
+                                    </td>
+                                );
+                            })}
                         </tr>
                         <tr>
                             <th>Loại xe</th>

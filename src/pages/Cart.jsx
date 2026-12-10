@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { productsData } from "../data/bikesData";
+import { getProductPricing } from "../data/promotions";
 
 function Cart() {
     const navigate = useNavigate();
@@ -32,10 +33,16 @@ function Cart() {
 
     const itemCount = cartItems.reduce((total, item) => total + item.quantity, 0);
     const subtotal = cartItems.reduce(
-        (total, item) => total + item.product.price * item.quantity,
+        (total, item) => total + getProductPricing(item.product).price * item.quantity,
         0,
     );
+    const originalSubtotal = cartItems.reduce(
+        (total, item) => total + getProductPricing(item.product).originalPrice * item.quantity,
+        0,
+    );
+    const promotionSavings = originalSubtotal - subtotal;
     const formattedSubtotal = `${subtotal.toLocaleString("vi-VN")}đ`;
+    const formattedOriginalSubtotal = `${originalSubtotal.toLocaleString("vi-VN")}đ`;
 
     const goToCheckout = () => {
         if (cartItems.length === 1) {
@@ -72,36 +79,44 @@ function Cart() {
                 ) : (
                     <div className="cart-layout">
                         <section className="cart-items" aria-label="Sản phẩm trong giỏ hàng">
-                            {cartItems.map(({ id, quantity, product }) => (
-                                <article className="cart-item" key={id}>
-                                    <Link className="cart-item-image" to={`/product/${id}`}>
-                                        <img src={product.image} alt={product.name} />
-                                    </Link>
-                                    <div className="cart-item-info">
-                                        <p>{product.category}</p>
-                                        <h2><Link to={`/product/${id}`}>{product.name}</Link></h2>
-                                        <small>{product.desc}</small>
-                                    </div>
-                                    <div className="cart-item-price">
-                                        <strong>{product.priceFormatted}</strong>
-                                        {quantity > 1 && (
-                                            <span>{(product.price * quantity).toLocaleString("vi-VN")}đ</span>
-                                        )}
-                                    </div>
-                                    <div className="cart-quantity" aria-label="Số lượng">
-                                        <button type="button" onClick={() => changeQuantity(id, quantity - 1)} aria-label="Giảm số lượng">−</button>
-                                        <span>{quantity}</span>
-                                        <button type="button" onClick={() => changeQuantity(id, quantity + 1)} aria-label="Tăng số lượng">+</button>
-                                    </div>
-                                    <button className="cart-remove" type="button" onClick={() => removeItem(id)} aria-label={`Xóa ${product.name}`}>×</button>
-                                </article>
-                            ))}
+                            {cartItems.map(({ id, quantity, product }) => {
+                                const pricing = getProductPricing(product);
+                                return (
+                                    <article className="cart-item" key={id}>
+                                        <Link className="cart-item-image" to={`/product/${id}`}>
+                                            <img src={product.image} alt={product.name} />
+                                        </Link>
+                                        <div className="cart-item-info">
+                                            <p>{product.category}</p>
+                                            <h2><Link to={`/product/${id}`}>{product.name}</Link></h2>
+                                            <small>{product.desc}</small>
+                                        </div>
+                                        <div className="cart-item-price">
+                                            <strong>{pricing.priceFormatted}</strong>
+                                            {pricing.discountPercent > 0 && <del>{pricing.originalPriceFormatted}</del>}
+                                            {quantity > 1 && (
+                                                <span>{(pricing.price * quantity).toLocaleString("vi-VN")}đ</span>
+                                            )}
+                                        </div>
+                                        <div className="cart-quantity" aria-label="Số lượng">
+                                            <button type="button" onClick={() => changeQuantity(id, quantity - 1)} aria-label="Giảm số lượng">−</button>
+                                            <span>{quantity}</span>
+                                            <button type="button" onClick={() => changeQuantity(id, quantity + 1)} aria-label="Tăng số lượng">+</button>
+                                        </div>
+                                        <button className="cart-remove" type="button" onClick={() => removeItem(id)} aria-label={`Xóa ${product.name}`}>×</button>
+                                    </article>
+                                );
+                            })}
                         </section>
 
                         <aside className="cart-summary">
                             <h2>Tóm tắt đơn hàng</h2>
-                            <div className="cart-summary-line"><span>Tạm tính</span><strong>{formattedSubtotal}</strong></div>
+                            <div className="cart-summary-line"><span>Tạm tính</span><strong>{formattedOriginalSubtotal}</strong></div>
                             <div className="cart-summary-line"><span>Phí vận chuyển</span><strong>Miễn phí</strong></div>
+                            <div className="cart-summary-line">
+                                <span>Khuyến mãi</span>
+                                <strong>{promotionSavings > 0 ? `-${promotionSavings.toLocaleString("vi-VN")}đ` : "0đ"}</strong>
+                            </div>
                             <div className="cart-summary-total"><span>Tổng cộng</span><strong>{formattedSubtotal}</strong></div>
                             <small>Đã bao gồm thuế VAT</small>
                             <button className="cart-checkout-button" type="button" onClick={goToCheckout}>Thanh toán <span>→</span></button>
