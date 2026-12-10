@@ -118,29 +118,6 @@ function Home() {
                 </div>
             </section>
 
-            <section className="section" id="categories">
-                <div className="container">
-                    <div className="section-head">
-                        <div>
-                            <div className="eyebrow">Tìm chiếc xe của bạn</div>
-                            <h2>Khám phá các dòng xe</h2>
-                        </div>
-                        <Link className="text-link" to="/shop">Xem tất cả sản phẩm</Link>
-                    </div>
-                    <div className="category-grid">
-                        {homeCategories.map(cat => (
-                            <Link key={cat.id} className="category" to={`/shop?category=${encodeURIComponent(cat.name)}`}>
-                                <img src={cat.image} alt={cat.name} />
-                                <div>
-                                    <h3>{cat.name}</h3>
-                                    <small>{countProducts(cat.name)} sản phẩm</small>
-                                </div>
-                            </Link>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
             <section className="section promo-section" id="promotions">
                 <div className="container">
                     <div className="section-head">
@@ -178,6 +155,29 @@ function Home() {
                                     <p>{product.desc}</p>
                                     <ProductRating productId={product.id} />
                                     <ProductPrice product={product} />
+                                </div>
+                            </Link>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            <section className="section" id="categories">
+                <div className="container">
+                    <div className="section-head">
+                        <div>
+                            <div className="eyebrow">Tìm chiếc xe của bạn</div>
+                            <h2>Khám phá các dòng xe</h2>
+                        </div>
+                        <Link className="text-link" to="/categories">Xem tất cả danh mục</Link>
+                    </div>
+                    <div className="category-grid">
+                        {homeCategories.map(cat => (
+                            <Link key={cat.id} className="category" to={`/categories?category=${encodeURIComponent(cat.name)}`}>
+                                <img src={cat.image} alt={cat.name} />
+                                <div>
+                                    <h3>{cat.name}</h3>
+                                    <small>{countProducts(cat.name)} sản phẩm</small>
                                 </div>
                             </Link>
                         ))}
