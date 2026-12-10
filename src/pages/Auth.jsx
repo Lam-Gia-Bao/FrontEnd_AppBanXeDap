@@ -1,13 +1,34 @@
+import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { registerUserProfile } from "../data/adminUsers";
 
 function Auth() {
     const location = useLocation();
     const navigate = useNavigate();
+    const [notice, setNotice] = useState("");
     const isRegister = location.pathname === "/register";
 
     const handleSubmit = (event) => {
         event.preventDefault();
-        alert(isRegister ? "Đăng ký thành công" : "Đăng nhập thành công");
+        setNotice("");
+        if (isRegister) {
+            const formData = new FormData(event.currentTarget);
+            if (formData.get("password") !== formData.get("confirmPassword")) {
+                setNotice("Mật khẩu xác nhận chưa khớp.");
+                return;
+            }
+            try {
+                registerUserProfile({
+                    name: String(formData.get("name") || ""),
+                    email: String(formData.get("email") || ""),
+                });
+                alert("Đăng ký thành công");
+            } catch (error) {
+                setNotice(error instanceof Error ? error.message : "Không thể tạo tài khoản.");
+            }
+            return;
+        }
+        alert("Đăng nhập thành công");
     };
 
     const handleGoogleLogin = () => {
@@ -62,6 +83,7 @@ function Auth() {
                         {isRegister ? "Đăng ký" : "Đăng nhập"}
                     </button>
                 </form>
+                {notice && <p className="auth-notice" role="status">{notice}</p>}
 
                 <p className="auth-switch">
                     {isRegister ? "Đã có tài khoản?" : "Chưa có tài khoản?"}{" "}
