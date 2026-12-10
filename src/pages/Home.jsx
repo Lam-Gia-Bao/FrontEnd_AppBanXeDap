@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { categoriesData, productsData, countProducts } from "../data/bikesData";
 import { loadJournalArticles } from "../data/adminJournal";
+import ProductRating from "../components/ProductRating.jsx";
 import { Link } from "react-router-dom";
 import banner1 from "../assets/banners/banner-1.png";
 import banner2 from "../assets/banners/banner-2.png";
@@ -165,6 +166,7 @@ function Home() {
                                 <div className="product-info">
                                     <h3>{product.name}</h3>
                                     <p>{product.desc}</p>
+                                    <ProductRating productId={product.id} />
                                     <strong className="price">{product.priceFormatted}</strong>
                                 </div>
                             </Link>

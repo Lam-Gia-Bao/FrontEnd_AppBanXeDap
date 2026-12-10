@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { productsData } from "../data/bikesData";
 import ProductReviews from "../components/ProductReviews.jsx";
+import ProductRating from "../components/ProductRating.jsx";
 
 function ProductDetail() {
     const { id } = useParams();
@@ -95,7 +96,10 @@ function ProductDetail() {
                     <div className="product-detail-info">
                         <p className="detail-category">{product.category}</p>
                         <h1>{product.name}</h1>
-                        <div className="detail-rating"><span>★★★★★</span> <u onClick={() => setActiveTab("reviews")} style={{ cursor: "pointer" }}>Xem đánh giá</u></div>
+                        <div className="detail-rating">
+                            <ProductRating productId={product.id} />
+                            <button type="button" onClick={() => setActiveTab("reviews")}>Xem đánh giá</button>
+                        </div>
                         <div className="detail-price">{product.priceFormatted}</div>
                         <p className="detail-intro">
                             Thiết kế thanh lịch, vận hành êm ái và bền bỉ cho mọi hành trình trong thành phố.
@@ -167,7 +171,12 @@ function ProductDetail() {
                                     {item.badge && <span className="badge">{item.badge}</span>}
                                     <img src={item.image} alt={item.name} />
                                 </div>
-                                <div className="product-info"><h3>{item.name}</h3><p>{item.desc}</p><strong className="price">{item.priceFormatted}</strong></div>
+                                <div className="product-info">
+                                    <h3>{item.name}</h3>
+                                    <p>{item.desc}</p>
+                                    <ProductRating productId={item.id} />
+                                    <strong className="price">{item.priceFormatted}</strong>
+                                </div>
                             </Link>
                         ))}
                     </div>

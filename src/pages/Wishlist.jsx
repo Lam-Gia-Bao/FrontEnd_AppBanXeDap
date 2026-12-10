@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { productsData } from "../data/bikesData";
+import ProductRating from "../components/ProductRating.jsx";
 
 function Wishlist() {
     const [wishlistIds, setWishlistIds] = useState(() => {
@@ -66,6 +67,7 @@ function Wishlist() {
                             <div className="product-info">
                                 <h3>{product.name}</h3>
                                 <p>{product.desc}</p>
+                                <ProductRating productId={product.id} />
                                 <strong className="price">{product.priceFormatted}</strong>
                             </div>
                         </Link>
