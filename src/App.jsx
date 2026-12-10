@@ -34,6 +34,7 @@ import Categories from "./pages/Categories.jsx";
 import About from "./pages/About.jsx";
 import AdminCategories from "./pages/AdminCategories.jsx";
 import AdminPromotions from "./pages/AdminPromotions.jsx";
+import AdminUsers from "./pages/AdminUsers.jsx";
 
 function AppLayout() {
   const { pathname } = useLocation();
@@ -69,6 +70,7 @@ function AppLayout() {
         <Route path="/admin/products/manage" element={<AdminProductManagement />} />
         <Route path="/admin/categories" element={<AdminCategories />} />
         <Route path="/admin/promotions" element={<AdminPromotions />} />
+        <Route path="/admin/users" element={<AdminUsers />} />
         <Route path="/admin/inventory" element={<AdminInventory />} />
         <Route path="/admin/journal" element={<AdminJournalManagement />} />
         <Route path="/admin/products" element={<AdminProducts />} />
