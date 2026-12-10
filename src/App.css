@@ -3603,6 +3603,126 @@ header {
   font-size: 12px;
 }
 
+.admin-restock-modal {
+  width: min(100%, 680px);
+}
+
+.admin-restock-product-search {
+  position: relative;
+}
+
+.admin-restock-suggestions {
+  display: grid;
+  max-height: 240px;
+  overflow-y: auto;
+  margin-top: -8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.admin-restock-suggestions button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--white);
+  text-align: left;
+  cursor: pointer;
+}
+
+.admin-restock-suggestions button:last-child {
+  border-bottom: 0;
+}
+
+.admin-restock-suggestions button:hover,
+.admin-restock-suggestions button:focus-visible {
+  background: #f3f5ef;
+}
+
+.admin-restock-suggestions img {
+  width: 42px;
+  height: 38px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.admin-restock-suggestions button > span,
+.admin-restock-item > span {
+  display: grid;
+  gap: 4px;
+}
+
+.admin-restock-suggestions strong,
+.admin-restock-item strong {
+  font-size: 13px;
+}
+
+.admin-restock-suggestions small,
+.admin-restock-item small,
+.admin-restock-hint {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.admin-restock-selected {
+  margin: -4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.admin-restock-selected strong {
+  color: var(--green);
+}
+
+.admin-restock-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.admin-restock-list h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.admin-restock-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.admin-restock-item > span {
+  flex: 1;
+}
+
+.admin-restock-item > b {
+  color: var(--green);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.admin-restock-item > button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: #a53d35;
+  background: var(--white);
+  cursor: pointer;
+  font-size: 19px;
+}
+
+.admin-restock-notice {
+  margin-top: 14px;
+}
+
 .admin-catalog-product {
   display: flex;
   align-items: center;

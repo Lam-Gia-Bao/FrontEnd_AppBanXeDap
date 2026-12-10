@@ -24,6 +24,10 @@ function loadInventory(products) {
     }));
 }
 
+function normalizeProductSearch(value) {
+    return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
 function AdminInventory() {
     const [products] = useState(loadAdminCatalogProducts);
     const [inventory, setInventory] = useState(() => loadInventory(products));
@@ -34,6 +38,12 @@ function AdminInventory() {
     ));
     const [sortConfig, setSortConfig] = useState(null);
     const [notice, setNotice] = useState("");
+    const [isRestockOpen, setIsRestockOpen] = useState(false);
+    const [restockSearch, setRestockSearch] = useState("");
+    const [selectedRestockProduct, setSelectedRestockProduct] = useState(null);
+    const [restockQuantity, setRestockQuantity] = useState("");
+    const [restockItems, setRestockItems] = useState([]);
+    const [restockNotice, setRestockNotice] = useState("");
     const sortableColumns = [
         { key: "id", label: "Mã SP", getValue: (product) => product.id },
         { key: "quantity", label: "Số lượng tồn", getValue: (product) => inventory[product.id] },
@@ -53,6 +63,16 @@ function AdminInventory() {
         })
         : filteredProducts;
     const totalStock = Object.values(inventory).reduce((total, quantity) => total + quantity, 0);
+    const normalizedRestockSearch = normalizeProductSearch(restockSearch.trim());
+    const restockSuggestions = normalizedRestockSearch && !selectedRestockProduct
+        ? products.filter((product) => {
+            const productId = String(product.id);
+            const stockId = `sp-${String(product.id).padStart(3, "0")}`;
+            return normalizeProductSearch(product.name).includes(normalizedRestockSearch)
+                || normalizeProductSearch(productId).includes(normalizedRestockSearch)
+                || normalizeProductSearch(stockId).includes(normalizedRestockSearch);
+        })
+        : [];
 
     function handleSort(columnKey) {
         setSortConfig((currentSort) => {
@@ -111,6 +131,86 @@ function AdminInventory() {
         setNotice(`Đã cập nhật tồn kho cho "${product.name}".`);
     }
 
+    function openRestockDialog() {
+        setRestockSearch("");
+        setSelectedRestockProduct(null);
+        setRestockQuantity("");
+        setRestockItems([]);
+        setRestockNotice("");
+        setIsRestockOpen(true);
+    }
+
+    function handleAddRestockItem(event) {
+        event.preventDefault();
+        const quantity = Number(restockQuantity);
+        if (!selectedRestockProduct) {
+            setRestockNotice("Vui lòng chọn sản phẩm từ danh sách.");
+            return;
+        }
+        if (!restockQuantity.trim() || !Number.isSafeInteger(quantity) || quantity <= 0) {
+            setRestockNotice("Số lượng nhập phải là số nguyên lớn hơn 0.");
+            return;
+        }
+
+        const existingItem = restockItems.find((item) => item.productId === selectedRestockProduct.id);
+        const combinedQuantity = (existingItem?.quantity ?? 0) + quantity;
+        if (!Number.isSafeInteger(combinedQuantity)) {
+            setRestockNotice("Tổng số lượng nhập cho sản phẩm này vượt quá giới hạn cho phép.");
+            return;
+        }
+        setRestockItems((currentItems) => existingItem
+            ? currentItems.map((item) => item.productId === selectedRestockProduct.id
+                ? { ...item, quantity: combinedQuantity }
+                : item)
+            : [...currentItems, { productId: selectedRestockProduct.id, quantity }]);
+        setRestockSearch("");
+        setSelectedRestockProduct(null);
+        setRestockQuantity("");
+        setRestockNotice("");
+    }
+
+    function handleRestockConfirm() {
+        if (restockItems.length === 0) {
+            setRestockNotice("Hãy thêm ít nhất một sản phẩm vào danh sách nhập.");
+            return;
+        }
+
+        const confirmed = window.confirm(
+            `Xác nhận nhập ${restockItems.length} loại sản phẩm vào kho? Số lượng sẽ được cộng thêm vào tồn hiện tại.`
+        );
+        if (!confirmed) {
+            return;
+        }
+
+        const updatedInventory = { ...inventory };
+        for (const item of restockItems) {
+            const nextQuantity = updatedInventory[item.productId] + item.quantity;
+            if (!Number.isSafeInteger(nextQuantity)) {
+                setRestockNotice("Số lượng nhập vượt quá giới hạn cho phép.");
+                return;
+            }
+            updatedInventory[item.productId] = nextQuantity;
+        }
+
+        try {
+            localStorage.setItem(inventoryStorageKey, JSON.stringify(updatedInventory));
+        } catch {
+            setRestockNotice("Không thể lưu tồn kho. Vui lòng kiểm tra dung lượng trình duyệt.");
+            return;
+        }
+
+        setInventory(updatedInventory);
+        setStockDrafts((currentDrafts) => {
+            const updatedDrafts = { ...currentDrafts };
+            for (const item of restockItems) {
+                updatedDrafts[item.productId] = String(updatedInventory[item.productId]);
+            }
+            return updatedDrafts;
+        });
+        setIsRestockOpen(false);
+        setNotice("Đã nhập hàng và cập nhật số lượng tồn kho.");
+    }
+
     return (
         <div className="admin-dash">
             <AdminSidebar activeSection="inventory" />
@@ -132,6 +232,9 @@ function AdminInventory() {
                             <h2>Tồn kho sản phẩm</h2>
                             <p>{filteredProducts.length} / {products.length} sản phẩm · {totalStock.toLocaleString("vi-VN")} sản phẩm trong kho</p>
                         </div>
+                        <button className="admin-catalog-add-button" type="button" onClick={openRestockDialog}>
+                            <span aria-hidden="true">+</span> Nhập hàng
+                        </button>
                     </div>
 
                     <div className="admin-catalog-filters admin-inventory-filters">
@@ -231,6 +334,127 @@ function AdminInventory() {
                     Số lượng ban đầu là 0. Dữ liệu tồn kho chỉ lưu trên trình duyệt này, chưa đồng bộ với máy chủ.
                 </p>
             </main>
+
+            {isRestockOpen && (
+                <div
+                    className="admin-product-modal-backdrop"
+                    onMouseDown={(event) => {
+                        if (event.target === event.currentTarget) {
+                            setIsRestockOpen(false);
+                        }
+                    }}
+                >
+                    <section className="admin-product-modal admin-restock-modal" role="dialog" aria-modal="true" aria-labelledby="admin-restock-title">
+                        <div className="admin-product-modal-heading">
+                            <div>
+                                <span className="admin-dash-date">Quản lý kho</span>
+                                <h2 id="admin-restock-title">Nhập hàng</h2>
+                            </div>
+                            <button type="button" aria-label="Đóng" onClick={() => setIsRestockOpen(false)}>×</button>
+                        </div>
+
+                        <form className="admin-product-form" onSubmit={handleAddRestockItem}>
+                            <label className="admin-restock-product-search">
+                                Mã hoặc tên sản phẩm
+                                <input
+                                    type="search"
+                                    value={restockSearch}
+                                    onChange={(event) => {
+                                        const value = event.target.value;
+                                        const normalizedValue = value.trim().toLowerCase();
+                                        const productById = products.find((product) =>
+                                            String(product.id) === normalizedValue
+                                            || `sp-${String(product.id).padStart(3, "0")}` === normalizedValue
+                                        );
+                                        setRestockSearch(value);
+                                        setSelectedRestockProduct(productById ?? null);
+                                    }}
+                                    placeholder="Nhập mã SP hoặc tên sản phẩm..."
+                                    autoComplete="off"
+                                />
+                            </label>
+
+                            {restockSuggestions.length > 0 && (
+                                <div className="admin-restock-suggestions" role="listbox" aria-label="Sản phẩm phù hợp">
+                                    {restockSuggestions.map((product) => (
+                                        <button
+                                            key={product.id}
+                                            type="button"
+                                            role="option"
+                                            aria-selected="false"
+                                            onClick={() => {
+                                                setSelectedRestockProduct(product);
+                                                setRestockSearch(`SP-${String(product.id).padStart(3, "0")} · ${product.name}`);
+                                            }}
+                                        >
+                                            <img src={product.image} alt="" />
+                                            <span>
+                                                <strong>{product.name}</strong>
+                                                <small>SP-{String(product.id).padStart(3, "0")} · {product.category}</small>
+                                            </span>
+                                        </button>
+                                    ))}
+                                </div>
+                            )}
+                            {normalizedRestockSearch && !selectedRestockProduct && restockSuggestions.length === 0 && (
+                                <p className="admin-restock-hint">Không tìm thấy sản phẩm phù hợp.</p>
+                            )}
+
+                            {selectedRestockProduct && (
+                                <>
+                                    <p className="admin-restock-selected">
+                                        Đã chọn: <strong>{selectedRestockProduct.name}</strong>
+                                    </p>
+                                    <label>
+                                        Số lượng nhập
+                                        <input
+                                            type="number"
+                                            min="1"
+                                            step="1"
+                                            value={restockQuantity}
+                                            onChange={(event) => setRestockQuantity(event.target.value)}
+                                            placeholder="Nhập số lượng"
+                                        />
+                                    </label>
+                                    <div className="admin-product-form-actions">
+                                        <button className="primary" type="submit">Thêm vào danh sách</button>
+                                    </div>
+                                </>
+                            )}
+                        </form>
+
+                        {restockNotice && <p className="admin-catalog-notice admin-restock-notice" role="status">{restockNotice}</p>}
+
+                        {restockItems.length > 0 && (
+                            <div className="admin-restock-list">
+                                <h3>Sản phẩm nhập hàng</h3>
+                                {restockItems.map((item) => {
+                                    const product = products.find((entry) => entry.id === item.productId);
+                                    return (
+                                        <div className="admin-restock-item" key={item.productId}>
+                                            <span><strong>{product.name}</strong><small>SP-{String(product.id).padStart(3, "0")}</small></span>
+                                            <b>{item.quantity.toLocaleString("vi-VN")} sản phẩm</b>
+                                            <button
+                                                type="button"
+                                                aria-label={`Xóa ${product.name} khỏi danh sách nhập`}
+                                                onClick={() => setRestockItems((currentItems) =>
+                                                    currentItems.filter((entry) => entry.productId !== item.productId)
+                                                )}
+                                            >
+                                                ×
+                                            </button>
+                                        </div>
+                                    );
+                                })}
+                                <div className="admin-product-form-actions">
+                                    <button type="button" className="secondary" onClick={() => setIsRestockOpen(false)}>Hủy</button>
+                                    <button type="button" className="primary" onClick={handleRestockConfirm}>Xác nhận nhập hàng</button>
+                                </div>
+                            </div>
+                        )}
+                    </section>
+                </div>
+            )}
         </div>
     );
 }
