@@ -169,6 +169,10 @@ export function AdminSidebar({ activeSection }) {
                     <AdminIcon name="products" />
                     Quản lý sản phẩm
                 </Link>
+                <Link className={activeSection === "categories" ? "active" : ""} to="/admin/categories">
+                    <AdminIcon name="products" />
+                    Quản lý danh mục
+                </Link>
                 <Link className={activeSection === "inventory" ? "active" : ""} to="/admin/inventory">
                     <AdminIcon name="inventory" />
                     Quản lý kho

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { loadAdminCatalogProducts } from "../data/adminCatalog";
-import { categoriesData } from "../data/bikesData";
+import { loadAdminCategories } from "../data/adminCategories";
 import { AdminSidebar } from "./AdminDashboard.jsx";
 
 const inventoryStorageKey = "bikeTrendAdminInventory";
@@ -30,6 +30,7 @@ function normalizeProductSearch(value) {
 
 function AdminInventory() {
     const [products] = useState(loadAdminCatalogProducts);
+    const [categories] = useState(loadAdminCategories);
     const [inventory, setInventory] = useState(() => loadInventory(products));
     const [searchTerm, setSearchTerm] = useState("");
     const [selectedCategory, setSelectedCategory] = useState("Tất cả");
@@ -269,7 +270,7 @@ function AdminInventory() {
                                 value={selectedCategory}
                                 onChange={(event) => setSelectedCategory(event.target.value)}
                             >
-                                {categoriesData.map((category) => (
+                                {categories.map((category) => (
                                     <option key={category.id} value={category.name}>{category.name}</option>
                                 ))}
                             </select>
