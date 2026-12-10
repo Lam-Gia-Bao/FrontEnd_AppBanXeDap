@@ -26,6 +26,7 @@ import AdminProducts from "./pages/AdminProducts.jsx";
 import AdminReports from "./pages/AdminReports.jsx";
 import AdminProductManagement from "./pages/AdminProductManagement.jsx";
 import AdminInventory from "./pages/AdminInventory.jsx";
+import AdminJournalManagement from "./pages/AdminJournalManagement.jsx";
 import Compare from "./pages/Compare.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import Advisor from "./pages/Advisor.jsx";
@@ -61,6 +62,7 @@ function AppLayout() {
         <Route path="/admin/orders/:orderId" element={<AdminOrderDetail />} />
         <Route path="/admin/products/manage" element={<AdminProductManagement />} />
         <Route path="/admin/inventory" element={<AdminInventory />} />
+        <Route path="/admin/journal" element={<AdminJournalManagement />} />
         <Route path="/admin/products" element={<AdminProducts />} />
         <Route path="/admin/reports" element={<AdminReports />} />
         <Route path="/admin" element={<AdminDashboard />} />

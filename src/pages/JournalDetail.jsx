@@ -1,14 +1,16 @@
+import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { journalData } from "../data/bikesData";
+import { loadJournalArticles } from "../data/adminJournal";
 import NotFound from "./NotFound.jsx";
 
 function JournalDetail() {
     const { id } = useParams();
-    const article = journalData.find(item => item.id === Number(id));
+    const [journalArticles] = useState(loadJournalArticles);
+    const article = journalArticles.find(item => item.id === Number(id));
     if (!article) {
         return <NotFound />;
     }
-    const relatedArticles = journalData.filter(item => item.id !== article.id).slice(0, 3);
+    const relatedArticles = journalArticles.filter(item => item.id !== article.id).slice(0, 3);
 
     return (
         <main className="container shop-page">

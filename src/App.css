@@ -3568,6 +3568,14 @@ header {
   padding-bottom: 12px;
 }
 
+.admin-journal-table-wrap table {
+  min-width: 1000px;
+}
+
+.admin-journal-modal {
+  width: min(100%, 760px);
+}
+
 .admin-inventory-table-wrap table {
   min-width: 900px;
 }
@@ -3952,7 +3960,8 @@ header {
 }
 
 .admin-product-form input,
-.admin-product-form select {
+.admin-product-form select,
+.admin-product-form textarea {
   width: 100%;
   min-height: 42px;
   padding: 9px 11px;
@@ -3964,8 +3973,15 @@ header {
   font: 14px "Roboto", sans-serif;
 }
 
+.admin-product-form textarea {
+  min-height: 92px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
 .admin-product-form input:focus,
-.admin-product-form select:focus {
+.admin-product-form select:focus,
+.admin-product-form textarea:focus {
   border-color: var(--green);
   box-shadow: 0 0 0 3px rgba(33, 79, 58, .08);
 }
