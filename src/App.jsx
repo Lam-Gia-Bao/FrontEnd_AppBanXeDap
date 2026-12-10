@@ -31,6 +31,7 @@ import Compare from "./pages/Compare.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import Advisor from "./pages/Advisor.jsx";
 import Categories from "./pages/Categories.jsx";
+import About from "./pages/About.jsx";
 
 function AppLayout() {
   const { pathname } = useLocation();
@@ -41,6 +42,7 @@ function AppLayout() {
       {!isAdminPage && <Header />}
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
         <Route path="/categories" element={<Categories />} />
         <Route path="/shop" element={<Shop />} />
         <Route path="/login" element={<Auth />} />

@@ -125,7 +125,7 @@ function Home() {
                             <div className="eyebrow">Ưu đãi BikeTrend</div>
                             <h2>Chương trình khuyến mãi</h2>
                         </div>
-                        <Link className="text-link" to="/shop">Khám phá cửa hàng</Link>
+                        <Link className="text-link" to="/categories?collection=promotions">Xem tất cả sản phẩm</Link>
                     </div>
                     <div className="promo-campaign">
                         <div>
@@ -259,7 +259,7 @@ function Home() {
                             <div><strong>20K</strong><span>Khách hàng tin chọn</span></div>
                             <div><strong>24/7</strong><span>Luôn đồng hành</span></div>
                         </div>
-                        <a className="button" href="#footer">Tìm hiểu thêm <span>→</span></a>
+                        <Link className="button" to="/about">Tìm hiểu thêm <span>→</span></Link>
                     </div>
                 </div>
             </section>

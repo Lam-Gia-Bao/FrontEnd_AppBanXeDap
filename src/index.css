@@ -19,7 +19,7 @@
     .topbar-inner { height: 36px; display: flex; align-items: center; justify-content: space-between; }
     .topbar span { color: var(--lime); font-weight: 700; }
     .top-links { display: flex; gap: 22px; }
-    header { background: var(--cream); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+    header.site-header { background: var(--cream); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
     .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
     .logo { align-items: center; display: flex; gap: 9px; font: 800 24px/1 "Roboto", sans-serif; letter-spacing: -1.5px; }
     .logo-mark { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 50%; color: var(--green-dark); background: var(--lime); font-size: 20px; }
