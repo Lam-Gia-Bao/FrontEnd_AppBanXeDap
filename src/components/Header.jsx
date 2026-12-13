@@ -104,6 +104,7 @@ function Header() {
                         <Link to="/journal">Cẩm nang đạp xe</Link>
                         <Link to="/advisor">Tư vấn chọn xe</Link>
                         <Link to="/stores">Hệ thống cửa hàng</Link>
+                        <Link to="/service">Đặt lịch bảo dưỡng</Link>
                     </div>
                 </div>
             </div>
