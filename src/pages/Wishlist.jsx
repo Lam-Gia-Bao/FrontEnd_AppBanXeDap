@@ -27,6 +27,23 @@ function Wishlist() {
         localStorage.removeItem("wishlistBikes");
     };
 
+    const addToCart = (e, product) => {
+        e.preventDefault();
+        const savedCart = JSON.parse(localStorage.getItem("bikeTrendCart") || "[]");
+        const existingItem = savedCart.find(item => item.id === product.id);
+        let updatedCart;
+        if (existingItem) {
+            updatedCart = savedCart.map(item => item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item);
+        } else {
+            updatedCart = [...savedCart, { id: product.id, quantity: 1 }];
+        }
+        localStorage.setItem("bikeTrendCart", JSON.stringify(updatedCart));
+        window.dispatchEvent(new Event("bikeTrendCartChanged"));
+        window.dispatchEvent(new CustomEvent("bikeTrendCartAdded", {
+            detail: { name: product.name, image: product.image, quantity: 1 },
+        }));
+    };
+
     return (
         <main className="container shop-page">
             <div className="section-head">
@@ -73,6 +90,9 @@ function Wishlist() {
                                 <p>{product.desc}</p>
                                 <ProductRating productId={product.id} />
                                 <ProductPrice product={product} />
+                                <button type="button" className="wishlist-cart-btn" onClick={(e) => addToCart(e, product)}>
+                                    Thêm vào giỏ
+                                </button>
                             </div>
                         </Link>
                     ))}

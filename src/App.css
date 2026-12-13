@@ -5200,3 +5200,21 @@ header.site-header {
     padding: 14px;
   }
 }
+
+.wishlist-cart-btn {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--white);
+  background: var(--green);
+  cursor: pointer;
+  font: 700 13px "Roboto", sans-serif;
+  transition: background .2s;
+}
+
+.wishlist-cart-btn:hover {
+  background: var(--green-dark);
+}
