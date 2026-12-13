@@ -5247,3 +5247,87 @@ header.site-header {
   font-size: 11px;
   font-weight: 800;
 }
+
+.store-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.store-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+}
+
+.store-card h3 {
+  margin-top: 6px;
+  font-size: 21px;
+  letter-spacing: -.5px;
+}
+
+.store-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.store-status {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.store-status.open {
+  color: var(--green-dark);
+  background: var(--lime);
+}
+
+.store-status.closed {
+  color: #d9383a;
+  background: #fbe9e9;
+}
+
+.store-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.store-call,
+.store-map {
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.store-call {
+  color: var(--white);
+  background: var(--green);
+}
+
+.store-call:hover {
+  background: var(--green-dark);
+}
+
+.store-map {
+  border: 1px solid var(--green);
+  color: var(--green);
+}
+
+.store-map:hover {
+  color: var(--white);
+  background: var(--green);
+}
+
+@media (max-width: 800px) {
+  .store-grid {
+    grid-template-columns: 1fr;
+  }
+}
