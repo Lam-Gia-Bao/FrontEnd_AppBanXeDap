@@ -35,6 +35,7 @@ import About from "./pages/About.jsx";
 import AdminCategories from "./pages/AdminCategories.jsx";
 import AdminPromotions from "./pages/AdminPromotions.jsx";
 import AdminUsers from "./pages/AdminUsers.jsx";
+import Stores from "./pages/Stores.jsx";
 
 function AppLayout() {
   const { pathname } = useLocation();
@@ -78,6 +79,7 @@ function AppLayout() {
         <Route path="/admin" element={<AdminDashboard />} />
         <Route path="*" element={<NotFound />} />
         <Route path="/advisor" element={<Advisor />} />
+        <Route path="/stores" element={<Stores />} />
       </Routes>
       {!isAdminPage && (
         <>
