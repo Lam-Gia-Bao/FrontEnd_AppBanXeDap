@@ -5585,3 +5585,34 @@ header.site-header {
 .size-guide-more a:hover {
   text-decoration: underline;
 }
+
+.footer-subscribe {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.footer-subscribe input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #375746;
+  border-radius: 8px;
+  color: var(--white);
+  background: transparent;
+  font: 13px "Roboto", sans-serif;
+  outline: none;
+}
+
+.footer-subscribe input:focus {
+  border-color: var(--lime);
+}
+
+.footer-subscribe .button {
+  margin-top: 0;
+  padding: 12px 16px;
+}
+
+.footer-subscribe-ok {
+  color: var(--lime);
+}

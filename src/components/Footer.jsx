@@ -1,6 +1,15 @@
 import { Link } from "react-router-dom";
+import { useState } from "react";
 
 function Footer() {
+    const [email, setEmail] = useState("");
+    const [subscribed, setSubscribed] = useState(false);
+
+    const handleSubscribe = (event) => {
+        event.preventDefault();
+        setSubscribed(true);
+        setEmail("");
+    };
     return (
         <footer id="footer">
             <div className="container">
@@ -35,9 +44,17 @@ function Footer() {
                     <div>
                         <h4>Nhận tin từ BikeTrend</h4>
                         <p>Đăng ký để nhận ưu đãi và cảm hứng đạp xe mới nhất.</p>
-                        <a className="button" href="#footer">
-                            Đăng ký ngay <span>→</span>
-                        </a>
+                        <form className="footer-subscribe" onSubmit={handleSubscribe}>
+                            <input
+                                type="email"
+                                placeholder="Email của bạn"
+                                value={email}
+                                onChange={(event) => setEmail(event.target.value)}
+                                required
+                            />
+                            <button className="button" type="submit">Đăng ký</button>
+                        </form>
+                        {subscribed && <p className="footer-subscribe-ok">Cảm ơn bạn đã đăng ký nhận tin!</p>}
                     </div>
                 </div>
 

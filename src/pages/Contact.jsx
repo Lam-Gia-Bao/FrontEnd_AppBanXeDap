@@ -38,7 +38,7 @@ function Contact() {
                         <h2>Gửi thông tin cho chúng tôi</h2>
                         <form className="contact-form" onSubmit={handleSubmit}>
                             <label>Họ và tên<input type="text" name="name" placeholder="Nhập họ và tên" required /></label>
-                            <label>Email hoặc số điện thoại<input type="text" name="contact" placeholder="Bạn có thể nhập email hoặc hotline" required /></label>
+                            <label>Email hoặc số điện thoại<input type="text" name="contact" placeholder="Bạn có thể nhập email hoặc số điện thoạt" required /></label>
                             <label>Chủ đề
                                 <select name="topic" defaultValue="Tư vấn chọn xe">
                                     <option>Tư vấn chọn xe</option>
