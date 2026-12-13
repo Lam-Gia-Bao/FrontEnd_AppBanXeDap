@@ -5331,3 +5331,239 @@ header.site-header {
     grid-template-columns: 1fr;
   }
 }
+
+.service-form {
+  display: grid;
+  gap: 28px;
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+}
+
+.service-step h3 {
+  margin-bottom: 14px;
+  font-size: 19px;
+  letter-spacing: -.4px;
+}
+
+.service-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.service-list label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+
+.service-list label span {
+  flex: 1;
+}
+
+.service-list label strong {
+  color: var(--green);
+}
+
+.service-list label:hover {
+  border-color: var(--green);
+}
+
+.service-list label.active {
+  border-color: var(--green);
+  background: #edf3e6;
+}
+
+.service-list input {
+  accent-color: var(--green);
+}
+
+.service-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.service-fields label {
+  display: grid;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.service-fields input,
+.service-fields select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--white);
+  font: 14px "Roboto", sans-serif;
+  outline: none;
+}
+
+.service-fields input:focus,
+.service-fields select:focus {
+  border-color: var(--green);
+}
+
+.service-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.service-slots button {
+  padding: 9px 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--white);
+  cursor: pointer;
+  font: 600 13px "Roboto", sans-serif;
+}
+
+.service-slots button:hover {
+  border-color: var(--green);
+}
+
+.service-slots button.active {
+  color: var(--white);
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.service-slots button:disabled {
+  color: #b3b9b0;
+  background: #f2f3ef;
+  border-color: var(--line);
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.service-error {
+  color: #d9383a;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.service-success {
+  padding: 12px 14px;
+  border-radius: 8px;
+  color: var(--green);
+  background: #edf3e6;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.service-form .button {
+  justify-self: start;
+  margin-top: 0;
+}
+
+.service-bookings {
+  margin-top: 40px;
+}
+
+.service-bookings h3 {
+  margin-bottom: 16px;
+  font-size: 24px;
+  letter-spacing: -.6px;
+}
+
+.service-empty {
+  color: var(--muted);
+}
+
+.service-booking-list {
+  display: grid;
+  gap: 12px;
+}
+
+.service-booking {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+}
+
+.service-booking h4 {
+  margin: 8px 0 4px;
+  font-size: 17px;
+}
+
+.service-booking p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.service-badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.service-badge.upcoming {
+  color: var(--green-dark);
+  background: var(--lime);
+}
+
+.service-badge.past {
+  color: var(--muted);
+  background: #eef0ec;
+}
+
+.service-cancel {
+  padding: 8px 14px;
+  border: 1px solid #d9383a;
+  border-radius: 8px;
+  color: #d9383a;
+  background: var(--white);
+  cursor: pointer;
+  font: 700 12px "Roboto", sans-serif;
+  white-space: nowrap;
+}
+
+.service-cancel:hover {
+  color: var(--white);
+  background: #d9383a;
+}
+
+.store-actions {
+  flex-wrap: wrap;
+}
+
+.store-book {
+  padding: 8px 16px;
+  border-radius: 999px;
+  color: var(--green-dark);
+  background: var(--lime);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+@media (max-width: 800px) {
+  .service-list,
+  .service-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .service-booking {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
