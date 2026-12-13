@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { storesData } from "../data/storesData";
 
 const services = [
@@ -19,8 +20,9 @@ function getTodayString() {
 }
 
 function Service() {
+    const [searchParams] = useSearchParams();
     const [serviceId, setServiceId] = useState("");
-    const [storeId, setStoreId] = useState("");
+    const [storeId, setStoreId] = useState(searchParams.get("store") || "");
     const [date, setDate] = useState("");
     const [time, setTime] = useState("");
     const [name, setName] = useState("");
@@ -32,11 +34,23 @@ function Service() {
         return saved ? JSON.parse(saved) : [];
     });
 
+    const isSlotBooked = (slot) => {
+        return bookings.some(booking => booking.storeId === Number(storeId) && booking.date === date && booking.time === slot);
+    };
+
     const handleSubmit = (event) => {
         event.preventDefault();
         setSuccess("");
         if (serviceId === "" || storeId === "" || date === "" || time === "" || name.trim() === "" || phone.trim() === "") {
             setError("Vui lòng điền đầy đủ thông tin đặt lịch");
+            return;
+        }
+        if (phone.trim().length !== 10 || phone.trim()[0] !== "0" || isNaN(Number(phone.trim()))) {
+            setError("Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0");
+            return;
+        }
+        if (isSlotBooked(time)) {
+            setError("Khung giờ này tại chi nhánh đã có lịch hẹn, vui lòng chọn giờ khác");
             return;
         }
 
@@ -129,6 +143,7 @@ function Service() {
                                 type="button"
                                 className={time === slot ? "active" : ""}
                                 onClick={() => setTime(slot)}
+                                disabled={isSlotBooked(slot)}
                             >
                                 {slot}
                             </button>

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { storesData } from "../data/storesData";
 
 const cities = ["Tất cả", "Hồ Chí Minh", "Hà Nội", "Đà Nẵng", "Cần Thơ"];
@@ -54,6 +55,7 @@ function Stores() {
                             <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(store.address)}`} target="_blank" rel="noreferrer" className="store-map">
                                 Xem bản đồ
                             </a>
+                            <Link to={`/service?store=${store.id}`} className="store-book">Đặt lịch bảo dưỡng</Link>
                         </div>
                     </article>
                 ))}
