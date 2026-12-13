@@ -41,6 +41,11 @@ function ProductDetail() {
         localStorage.setItem("recentBikes", JSON.stringify(updatedList));
     }, [product.id]);
 
+    useEffect(() => {
+        setActiveImage(0);
+        setQuantity(1);
+    }, [product.id]);
+
     const addToCart = () => {
         const savedCart = JSON.parse(localStorage.getItem("bikeTrendCart") || "[]");
         const existingItem = savedCart.find((item) => item.id === product.id);

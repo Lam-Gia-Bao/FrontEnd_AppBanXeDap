@@ -32,6 +32,30 @@ function Compare() {
         return specs ? specs[key] : "—";
     };
 
+    const addToCart = (product) => {
+        const savedCart = JSON.parse(localStorage.getItem("bikeTrendCart") || "[]");
+        const existingItem = savedCart.find(item => item.id === product.id);
+        let updatedCart;
+        if (existingItem) {
+            updatedCart = savedCart.map(item => item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item);
+        } else {
+            updatedCart = [...savedCart, { id: product.id, quantity: 1 }];
+        }
+        localStorage.setItem("bikeTrendCart", JSON.stringify(updatedCart));
+        window.dispatchEvent(new Event("bikeTrendCartChanged"));
+        window.dispatchEvent(new CustomEvent("bikeTrendCartAdded", {
+            detail: { name: product.name, image: product.image, quantity: 1 },
+        }));
+    };
+
+    let cheapestPrice = 0;
+    for (let i = 0; i < compareProducts.length; i++) {
+        const price = getProductPricing(compareProducts[i]).price;
+        if (cheapestPrice === 0 || price < cheapestPrice) {
+            cheapestPrice = price;
+        }
+    }
+
     return (
         <main className="container shop-page">
             <div className="section-head">
@@ -63,6 +87,9 @@ function Compare() {
                                     <Link to={`/product/${product.id}`}><strong>{product.name}</strong></Link>
                                     <div className="compare-actions">
                                         <Link to={`/product/${product.id}`} className="compare-detail-link">Xem chi tiết →</Link>
+                                        <button type="button" className="compare-cart-btn" onClick={() => addToCart(product)}>
+                                            Thêm vào giỏ
+                                        </button>
                                         <button type="button" className="compare-remove" onClick={() => removeFromCompare(product.id)}>
                                             Bỏ so sánh
                                         </button>
@@ -87,6 +114,9 @@ function Compare() {
                                     <td key={product.id} className="compare-price">
                                         {pricing.priceFormatted}
                                         {pricing.discountPercent > 0 && <del>{pricing.originalPriceFormatted}</del>}
+                                        {compareProducts.length > 1 && pricing.price === cheapestPrice && (
+                                            <span className="compare-cheapest">Rẻ nhất</span>
+                                        )}
                                     </td>
                                 );
                             })}

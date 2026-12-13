@@ -7,10 +7,14 @@ function Journal() {
     const [heightInput, setHeightInput] = useState("");
     const [sizeResult, setSizeResult] = useState(null);
     const [journalArticles] = useState(loadJournalArticles);
+    const [searchTerm, setSearchTerm] = useState("");
     const topics = ["Tất cả", ...new Set(journalArticles.map((article) => article.category))];
 
     const filteredArticles = journalArticles.filter(article => {
-        return selectedTopic === "Tất cả" || article.category === selectedTopic;
+        const keyword = searchTerm.trim().toLowerCase();
+        const matchTopic = selectedTopic === "Tất cả" || article.category === selectedTopic;
+        const matchKeyword = article.title.toLowerCase().includes(keyword) || article.excerpt.toLowerCase().includes(keyword);
+        return matchTopic && matchKeyword;
     });
 
     const handleCheckSize = (e) => {
@@ -38,6 +42,14 @@ function Journal() {
                 </div>
                 <p>Chia sẻ kinh nghiệm chọn xe, bảo dưỡng và những hành trình thú vị</p>
             </div>
+
+            <input
+                type="text"
+                className="shop-search journal-search"
+                placeholder="Tìm bài viết theo tiêu đề hoặc nội dung..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+            />
 
             <div className="shop-categories">
                 {topics.map(topic => (
@@ -72,6 +84,12 @@ function Journal() {
                 ))}
             </div>
 
+            {filteredArticles.length === 0 && (
+                <div className="shop-empty">
+                    <p>Không tìm thấy bài viết phù hợp với từ khóa "{searchTerm}"</p>
+                </div>
+            )}
+
             <section className="size-guide-box">
                 <div>
                     <div className="eyebrow">Công cụ hỗ trợ</div>
@@ -88,6 +106,10 @@ function Journal() {
                     <button type="submit" className="button">Kiểm tra cỡ khung</button>
                 </form>
                 {sizeResult && <div className="size-guide-result">{sizeResult}</div>}
+
+                <p className="size-guide-more">
+                    Cần tư vấn kỹ hơn về loại xe và ngân sách? <Link to="/advisor">Thử công cụ Tư vấn chọn xe →</Link>
+                </p>
             </section>
         </main>
     );
