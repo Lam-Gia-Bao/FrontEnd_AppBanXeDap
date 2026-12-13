@@ -65,6 +65,17 @@ function Service() {
         setTime("");
     };
 
+    const cancelBooking = (bookingId) => {
+        if (!window.confirm("Bạn có chắc muốn hủy lịch hẹn này?")) {
+            return;
+        }
+        const updatedBookings = bookings.filter(booking => booking.id !== bookingId);
+        setBookings(updatedBookings);
+        localStorage.setItem("serviceBookings", JSON.stringify(updatedBookings));
+    };
+
+    const sortedBookings = [...bookings].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+
     return (
         <main className="container shop-page">
             <div className="section-head">
@@ -143,6 +154,31 @@ function Service() {
                 {success && <p className="service-success">{success}</p>}
                 <button type="submit" className="button">Đặt lịch ngay <span>→</span></button>
             </form>
+
+            <section className="service-bookings">
+                <h3>Lịch hẹn của tôi ({bookings.length})</h3>
+                {bookings.length === 0 ? (
+                    <p className="service-empty">Bạn chưa có lịch hẹn nào.</p>
+                ) : (
+                    <div className="service-booking-list">
+                        {sortedBookings.map(booking => (
+                            <article className="service-booking" key={booking.id}>
+                                <div>
+                                    <span className={`service-badge ${booking.date >= getTodayString() ? "upcoming" : "past"}`}>
+                                        {booking.date >= getTodayString() ? "Sắp tới" : "Đã qua"}
+                                    </span>
+                                    <h4>{booking.serviceName}</h4>
+                                    <p>{booking.time} - {booking.date.split("-").reverse().join("/")} · {booking.storeName}</p>
+                                    <p>{booking.name} · {booking.phone} · {booking.price.toLocaleString("vi-VN")}đ</p>
+                                </div>
+                                <button type="button" className="service-cancel" onClick={() => cancelBooking(booking.id)}>
+                                    Hủy lịch
+                                </button>
+                            </article>
+                        ))}
+                    </div>
+                )}
+            </section>
         </main>
     );
 }
