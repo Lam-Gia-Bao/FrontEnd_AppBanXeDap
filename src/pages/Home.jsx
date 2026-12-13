@@ -37,7 +37,7 @@ function Home() {
         return saved ? JSON.parse(saved) : [];
     });
 
-    const recentIds = JSON.parse(localStorage.getItem("recentBikes") || "[]");
+    const [recentIds, setRecentIds] = useState(() => JSON.parse(localStorage.getItem("recentBikes") || "[]"));
     const recentProducts = [];
     for (let i = 0; i < recentIds.length; i++) {
         const found = productsData.find(product => product.id === recentIds[i]);
@@ -45,6 +45,11 @@ function Home() {
             recentProducts.push(found);
         }
     }
+
+    const clearRecent = () => {
+        setRecentIds([]);
+        localStorage.removeItem("recentBikes");
+    };
 
     useEffect(() => {
         const timer = setInterval(() => {
@@ -233,6 +238,9 @@ function Home() {
                                 <div className="eyebrow">Xem lại</div>
                                 <h2>Sản phẩm bạn đã xem</h2>
                             </div>
+                            <button type="button" className="wishlist-clear-btn" onClick={clearRecent}>
+                                Xóa lịch sử
+                            </button>
                         </div>
                         <div className="recent-grid">
                             {recentProducts.map(product => (
