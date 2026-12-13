@@ -20,6 +20,9 @@ function Wishlist() {
     };
 
     const clearAllWishlist = () => {
+        if (!window.confirm("Bạn có chắc muốn xóa tất cả sản phẩm yêu thích?")) {
+            return;
+        }
         setWishlistIds([]);
         localStorage.removeItem("wishlistBikes");
     };
