@@ -10,6 +10,12 @@ function Stores() {
         return selectedCity === "Tất cả" || store.city === selectedCity;
     });
 
+    const currentHour = new Date().getHours();
+
+    const isStoreOpen = (store) => {
+        return currentHour >= store.openHour && currentHour < store.closeHour;
+    };
+
     return (
         <main className="container shop-page">
             <div className="section-head">
@@ -36,10 +42,19 @@ function Stores() {
             <div className="store-grid">
                 {filteredStores.map(store => (
                     <article className="store-card" key={store.id}>
+                        <span className={`store-status ${isStoreOpen(store) ? "open" : "closed"}`}>
+                            {isStoreOpen(store) ? "Đang mở cửa" : "Đã đóng cửa"}
+                        </span>
                         <h3>{store.name}</h3>
                         <p>{store.address}</p>
                         <p>Điện thoại: {store.phone}</p>
                         <p>Giờ mở cửa: {store.openHour}:00 - {store.closeHour}:00 hằng ngày</p>
+                        <div className="store-actions">
+                            <a href={`tel:${store.phone.replaceAll(" ", "")}`} className="store-call">Gọi ngay</a>
+                            <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(store.address)}`} target="_blank" rel="noreferrer" className="store-map">
+                                Xem bản đồ
+                            </a>
+                        </div>
                     </article>
                 ))}
             </div>
