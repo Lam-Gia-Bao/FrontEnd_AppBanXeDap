@@ -5218,3 +5218,21 @@ header.site-header {
 .wishlist-cart-btn:hover {
   background: var(--green-dark);
 }
+
+.compare-actions {
+  flex-wrap: wrap;
+}
+
+.compare-cart-btn {
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 999px;
+  color: var(--green-dark);
+  background: var(--lime);
+  cursor: pointer;
+  font: 700 12px "Roboto", sans-serif;
+}
+
+.compare-cart-btn:hover {
+  background: #e3f475;
+}
