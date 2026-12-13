@@ -5567,3 +5567,21 @@ header.site-header {
     align-items: flex-start;
   }
 }
+
+.journal-search {
+  width: min(100%, 420px);
+  margin-bottom: 20px;
+}
+
+.size-guide-more {
+  margin-top: 16px;
+}
+
+.size-guide-more a {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.size-guide-more a:hover {
+  text-decoration: underline;
+}
